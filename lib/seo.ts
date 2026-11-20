@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
   icon: `${SITE_URL}/icon.png`,
   email: "support@wingpoll.co.ke",
   locale: "en_KE",
-  twitterHandle: "@wingpollke",
+  twitterHandle: "@wingpoll",
 } as const;
 
 interface BuildMetadataInput {
@@ -150,6 +150,12 @@ export function buildOrganizationSchema() {
     url: SITE_URL,
     logo: SITE_CONFIG.logo,
     email: SITE_CONFIG.email,
+    sameAs: [
+      "https://www.tiktok.com/@wingpoll",
+      "https://www.instagram.com/wingpoll",
+      "https://www.facebook.com/wingpoll",
+      "https://x.com/wingpoll",
+    ],
     areaServed: {
       "@type": "Country",
       name: "Kenya",

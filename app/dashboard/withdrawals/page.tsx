@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Clock, ShieldCheck, Smartphone, Wallet } from "lucide-react";
+import { CheckCircle2, Clock, Smartphone, Wallet } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { StatsCard } from "@/components/StatsCard";
 import { WithdrawalForm } from "@/components/WithdrawalForm";
@@ -63,48 +63,9 @@ export default function WithdrawalsPage() {
         />
       </div>
 
-      {/* Withdrawal Form + Payout Guidelines */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7">
-          <WithdrawalForm />
-        </div>
-
-        <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-            <div className="flex items-center gap-2 text-[#14532D] font-semibold text-sm">
-              <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
-              <span>How Withdrawal Approval Works</span>
-            </div>
-            <ul className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
-              <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] mt-1.5 shrink-0" />
-                <span>
-                  <strong>1. Submit Request (Min. KSh 550):</strong> Enter your
-                  withdrawal amount and M-Pesa number to submit a payout
-                  request.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] mt-1.5 shrink-0" />
-                <span>
-                  <strong>2. Admin Review & Approval:</strong> Your request
-                  enters the admin queue with status{" "}
-                  <strong>Processing</strong> while an administrator verifies
-                  and approves your payout.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] mt-1.5 shrink-0" />
-                <span>
-                  <strong>3. M-Pesa Disbursement or Reversal:</strong> Once
-                  approved by the admin, the status updates to{" "}
-                  <strong>Completed</strong>. If declined, the full amount is
-                  automatically refunded to your Available Balance.
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
+      {/* Withdrawal Form */}
+      <div className="max-w-2xl">
+        <WithdrawalForm />
       </div>
 
       {/* Withdrawal History Table */}
