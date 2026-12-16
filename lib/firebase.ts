@@ -26,11 +26,13 @@ import {
   collection,
   query,
   where,
+  increment,
 } from "firebase/firestore";
 import {
   Advertisement,
   NotificationItem,
   ReferralRecord,
+  SoftwareDownload,
   Submission,
   Task,
   Transaction,
@@ -695,7 +697,7 @@ export async function grantReferralRewardInFirestore(
       : {};
 
     const allReferrals = await fetchAllReferralsFromFirestore();
-    let refRecord = allReferrals.find(
+    const refRecord = allReferrals.find(
       (r) =>
         r.referredUserId === referredUserId ||
         (referredData.email &&
@@ -1043,6 +1045,51 @@ export function getFirebaseAuthErrorMessage(error: unknown): string {
       return error instanceof Error
         ? error.message
         : "Authentication failed. Please try again.";
+  }
+}
+
+/**
+ * Software Downloads collection helpers (public /downloads page + admin uploads)
+ */
+export async function saveDownloadToFirestore(item: SoftwareDownload) {
+  try {
+    const cleanItem = JSON.parse(JSON.stringify(item));
+    await setDoc(doc(db, "downloads", item.id), cleanItem, { merge: true });
+  } catch (err) {
+    console.warn("Firestore saveDownloadToFirestore warning:", err);
+  }
+}
+
+export async function fetchAllDownloadsFromFirestore(): Promise<
+  SoftwareDownload[]
+> {
+  try {
+    const snap = await getDocs(collection(db, "downloads"));
+    const list: SoftwareDownload[] = [];
+    snap.forEach((docSnap) => {
+      list.push(docSnap.data() as SoftwareDownload);
+    });
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+export async function deleteDownloadFromFirestore(downloadId: string) {
+  try {
+    await deleteDoc(doc(db, "downloads", downloadId));
+  } catch {
+    // Ignore
+  }
+}
+
+export async function incrementDownloadCount(downloadId: string) {
+  try {
+    await updateDoc(doc(db, "downloads", downloadId), {
+      downloads: increment(1),
+    });
+  } catch {
+    // Ignore
   }
 }
 

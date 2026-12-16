@@ -71,6 +71,14 @@ export default function TaskDetailsPage() {
   );
   const [imageZoomed, setImageZoomed] = useState(false);
   const [fullImageOpen, setFullImageOpen] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const [imageRetryKey, setImageRetryKey] = useState(0);
+
+  useEffect(() => {
+    setImageLoaded(false);
+    setImageError(false);
+  }, [task?.attachment.previewUrl]);
 
   useEffect(() => {
     if (!fullImageOpen) return;
@@ -628,8 +636,8 @@ export default function TaskDetailsPage() {
 
             {/* Inline Task Source File Preview (PDF, Image, Video, or Document) */}
             <div className="space-y-3 pt-2 border-t border-slate-100">
-              <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-4 py-3">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-lg px-3.5 sm:px-4 py-3">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div className="w-9 h-9 rounded-md bg-white border border-slate-200 flex items-center justify-center text-[#16A34A] shrink-0">
                     {task.attachment.type === "video" ? (
                       <Film className="w-4 h-4" />
@@ -641,13 +649,15 @@ export default function TaskDetailsPage() {
                       <FileText className="w-4 h-4" />
                     )}
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900">
-                        <Eye className="w-3.5 h-3.5 text-[#16A34A]" />
-                        Task Source Material: {task.attachment.name}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900 break-words">
+                        <Eye className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                        <span className="break-all sm:break-normal">
+                          Task Source Material: {task.attachment.name}
+                        </span>
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-[#F0FDF4] border border-emerald-200 text-[10px] font-bold uppercase text-[#14532D]">
+                      <span className="px-2 py-0.5 rounded bg-[#F0FDF4] border border-emerald-200 text-[10px] font-bold uppercase text-[#14532D] shrink-0">
                         {task.attachment.type}
                       </span>
                     </div>
@@ -718,18 +728,78 @@ export default function TaskDetailsPage() {
                 task.attachment.type !== "pdf" &&
                 !task.attachment.previewUrl?.match(/\.pdf(\?|$)/i) &&
                 task.attachment.previewUrl && (
-                  <div className="rounded-lg overflow-auto border border-slate-200 bg-slate-100 p-3 max-h-[600px]">
-                    <img
-                      src={task.attachment.previewUrl}
-                      alt={task.attachment.name}
-                      onClick={() => setFullImageOpen(true)}
-                      title="Click to open full image"
-                      className={`rounded mx-auto transition-all cursor-zoom-in ${
-                        imageZoomed
-                          ? "w-[140%] max-w-none"
-                          : "w-full max-h-[520px] object-contain"
-                      }`}
-                    />
+                  <div className="rounded-lg border border-slate-200 bg-slate-100 overflow-hidden">
+                    <div className="overflow-auto p-2 sm:p-3 max-h-[70vh] sm:max-h-[600px] touch-pan-x touch-pan-y">
+                      {!imageLoaded && !imageError && (
+                        <div className="py-12 flex flex-col items-center justify-center gap-2 text-xs text-slate-500">
+                          <Loader2 className="w-5 h-5 text-[#16A34A] animate-spin" />
+                          <span>Loading task image...</span>
+                        </div>
+                      )}
+
+                      {imageError ? (
+                        <div className="py-10 px-4 text-center space-y-3">
+                          <p className="text-xs font-medium text-slate-600">
+                            Could not load the image preview inline.
+                          </p>
+                          <div className="flex flex-wrap items-center justify-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setImageError(false);
+                                setImageLoaded(false);
+                                setImageRetryKey((k) => k + 1);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 cursor-pointer"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              <span>Retry Loading</span>
+                            </button>
+                            <a
+                              href={task.attachment.previewUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[#16A34A] text-white rounded-md hover:bg-[#15803d]"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span>Open Image Directly</span>
+                            </a>
+                          </div>
+                        </div>
+                      ) : (
+                        <img
+                          key={imageRetryKey}
+                          src={task.attachment.previewUrl}
+                          alt={task.attachment.name}
+                          loading="eager"
+                          onLoad={() => setImageLoaded(true)}
+                          onError={() => setImageError(true)}
+                          onClick={() => setFullImageOpen(true)}
+                          title="Tap to open full image"
+                          className={`rounded mx-auto transition-all cursor-zoom-in block ${
+                            imageLoaded ? "opacity-100" : "opacity-0 h-0"
+                          } ${
+                            imageZoomed
+                              ? "w-[180%] sm:w-[140%] max-w-none"
+                              : "w-full h-auto max-h-[65vh] sm:max-h-[520px] object-contain"
+                          }`}
+                        />
+                      )}
+                    </div>
+                    {imageLoaded && !imageError && (
+                      <div className="px-3 py-1.5 bg-white border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>Tap image to view full screen</span>
+                        <a
+                          href={task.attachment.previewUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-[#16A34A] hover:underline"
+                        >
+                          <span>Open in new tab</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -1385,12 +1455,12 @@ export default function TaskDetailsPage() {
             </div>
           </div>
 
-          <div className="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8">
+          <div className="flex-1 overflow-auto flex items-center justify-center p-2 sm:p-8 touch-pinch-zoom">
             <img
               src={task.attachment.previewUrl}
               alt={task.attachment.name}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-full max-h-full object-contain rounded shadow-2xl"
+              className="w-full sm:w-auto max-w-full max-h-full object-contain rounded shadow-2xl"
             />
           </div>
         </div>

@@ -8,6 +8,7 @@ import {
   Briefcase,
   ClipboardCheck,
   CreditCard,
+  Download,
   HelpCircle,
   History,
   LayoutDashboard,
@@ -49,10 +50,18 @@ const NAV_ITEMS = [
   { label: "Help & Support", href: "/dashboard/help", icon: HelpCircle },
 ];
 
+const ADMIN_NAV_ITEM = {
+  label: "Software Downloads",
+  href: "/admin/downloads",
+  icon: Download,
+};
+
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { logoutUser } = useApp();
+  const { logoutUser, user } = useApp();
+  const isPrivileged = user.role === "admin" || user.role === "agent-admin";
+  const navItems = isPrivileged ? [...NAV_ITEMS, ADMIN_NAV_ITEM] : NAV_ITEMS;
 
   const handleLogout = async () => {
     await logoutUser();
@@ -105,7 +114,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
           <div className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             Workspace
           </div>
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
             return (

@@ -220,6 +220,33 @@ export interface NotificationItem {
   type: "reward" | "submission" | "withdrawal" | "referral" | "system";
 }
 
+export type SoftwarePlatform =
+  | "Windows"
+  | "Android"
+  | "macOS"
+  | "Linux"
+  | "Other";
+
+export type SoftwareFileType = "exe" | "apk" | "msi" | "dmg" | "zip" | "other";
+
+export interface SoftwareDownload {
+  id: string;
+  name: string;
+  description: string;
+  version?: string;
+  platform: SoftwarePlatform;
+  fileType: SoftwareFileType;
+  fileName: string;
+  fileSize: string;
+  fileBytes: number;
+  fileUrl: string;
+  cloudinaryPublicId?: string;
+  active: boolean;
+  downloads: number;
+  uploadedAt: string;
+  uploadedBy?: string;
+}
+
 export interface BlogPost {
   id: string;
   slug: string;

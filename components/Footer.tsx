@@ -117,6 +117,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/downloads" className="hover:text-[#16A34A]">
+                    Downloads
+                  </Link>
+                </li>
+                <li>
                   <Link href="/careers" className="hover:text-[#16A34A]">
                     Careers
                   </Link>
