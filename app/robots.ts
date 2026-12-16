@@ -19,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
           "/en-ke/register",
           "/en-ke/forgot-password",
           "/en-ke/verify-email",
+          "/en-ke/auth",
           "/en-ke/api/",
           "/dashboard",
           "/dashboard/",
