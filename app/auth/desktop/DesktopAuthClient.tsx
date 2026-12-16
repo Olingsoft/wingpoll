@@ -83,12 +83,19 @@ async function tokensForGoogle(googleIdToken: string) {
 }
 
 async function deliverToDesktop(port: number, tokens: DesktopTokens) {
-  const res = await fetch(`http://127.0.0.1:${port}/auth/callback`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(tokens),
-    signal: AbortSignal.timeout(15000),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`http://127.0.0.1:${port}/auth/callback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(tokens),
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch {
+    throw new Error(
+      "Couldn't reach the Wingpoll desktop app. Make sure it is open, then try signing in again."
+    );
+  }
   if (!res.ok) {
     throw new Error("Desktop app rejected the sign-in response.");
   }
