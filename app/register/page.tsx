@@ -57,9 +57,7 @@ type RegisterFormValues = z.infer<typeof registerSchema>;
 export default function RegisterPage() {
   const router = useRouter();
   const {
-    user,
     firebaseUser,
-    emailVerified,
     authLoading,
     updateUserProfile,
     refreshUserProfile,
@@ -87,9 +85,6 @@ export default function RegisterPage() {
     },
   });
 
-  const isPrivilegedRole =
-    user.role === "admin" || user.role === "agent-admin";
-
   useEffect(() => {
     if (
       authLoading ||
@@ -100,19 +95,13 @@ export default function RegisterPage() {
     ) {
       return;
     }
-    if (isPrivilegedRole || emailVerified || firebaseUser.emailVerified) {
-      router.replace("/dashboard");
-    } else {
-      router.replace("/verify-email");
-    }
+    router.replace("/dashboard");
   }, [
     authLoading,
     firebaseUser,
     registeredSuccess,
     isSubmitting,
     isGoogleLoading,
-    emailVerified,
-    isPrivilegedRole,
     router,
   ]);
 
@@ -145,14 +134,14 @@ export default function RegisterPage() {
         mpesaNumber: data.phone,
         role: "user",
         emailVerified: false,
-        status: "Pending Approval",
+        status: "Active",
         referredByCode: data.referralCode?.trim().toUpperCase() || undefined,
         authProvider: "email",
       });
       await refreshUserProfile();
       setRegisteredSuccess(true);
       setTimeout(() => {
-        router.push("/verify-email");
+        router.push("/dashboard");
       }, 900);
     } catch (error) {
       setAuthError(getFirebaseAuthErrorMessage(error));
@@ -168,7 +157,7 @@ export default function RegisterPage() {
       await refreshUserProfile();
       setRegisteredSuccess(true);
       setTimeout(() => {
-        router.push("/verify-email");
+        router.push("/dashboard");
       }, 700);
     } catch (error) {
       setAuthError(getFirebaseAuthErrorMessage(error));
@@ -209,7 +198,7 @@ export default function RegisterPage() {
             <div className="mb-5 p-3.5 rounded-md bg-[#F0FDF4] border border-emerald-200 flex items-center gap-2.5 text-xs text-[#14532D] font-medium">
               <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
               <span>
-                Account created! Redirecting to verification...
+                Account created! Redirecting to your dashboard...
               </span>
             </div>
           )}

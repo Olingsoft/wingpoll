@@ -31,6 +31,7 @@ import {
 import {
   Advertisement,
   NotificationItem,
+  OnlinePresenceSettings,
   ReferralRecord,
   SoftwareDownload,
   Submission,
@@ -181,10 +182,7 @@ export async function saveUserToFirestore(
     extra?.phone || fbUser.phoneNumber || existingData.phone || "";
 
   const role: UserRole = extra?.role || existingData.role || "user";
-  const defaultStatus =
-    role === "admin" || role === "agent-admin"
-      ? "Active"
-      : ("Pending Approval" as const);
+  const defaultStatus = "Active" as const;
 
   let assignedAgentId = existingData.assignedAgentId;
   let assignedAgentName = existingData.assignedAgentName;
@@ -1090,6 +1088,84 @@ export async function incrementDownloadCount(downloadId: string) {
     });
   } catch {
     // Ignore
+  }
+}
+
+/**
+ * Online Presence reward settings + payout helpers.
+ * Settings live in Firestore doc `settings/onlinePresence`.
+ */
+export async function fetchOnlinePresenceSettings(): Promise<OnlinePresenceSettings> {
+  try {
+    const snap = await getDoc(doc(db, "settings", "onlinePresence"));
+    if (snap.exists()) {
+      const data = snap.data();
+      return {
+        enabled: Boolean(data.enabled),
+        kshPerHour: Number(data.kshPerHour ?? 0),
+      };
+    }
+  } catch {
+    // Ignore
+  }
+  return { enabled: false, kshPerHour: 10 };
+}
+
+export async function saveOnlinePresenceSettings(
+  settings: OnlinePresenceSettings
+) {
+  try {
+    const clean = JSON.parse(JSON.stringify(settings));
+    await setDoc(doc(db, "settings", "onlinePresence"), clean, { merge: true });
+  } catch (err) {
+    console.warn("Firestore saveOnlinePresenceSettings warning:", err);
+  }
+}
+
+/**
+ * Credit a user for `visibleMinutes` of active dashboard presence.
+ * Amount = minutes * (admin-set KSh/hour rate). Returns updated balance fields.
+ */
+export async function awardOnlinePresenceReward(
+  userId: string,
+  visibleMinutes: number
+): Promise<Partial<UserProfile> | null> {
+  if (!userId || visibleMinutes <= 0) return null;
+  try {
+    const settings = await fetchOnlinePresenceSettings();
+    if (!settings.enabled || settings.kshPerHour <= 0) return null;
+
+    const amount =
+      Math.round(((visibleMinutes * settings.kshPerHour) / 60) * 100) / 100;
+    if (amount <= 0) return null;
+
+    const userRef = doc(db, "users", userId);
+    const snap = await getDoc(userRef);
+    const data = snap.exists() ? (snap.data() as Partial<UserProfile>) : {};
+
+    const updatedFields: Partial<UserProfile> = {
+      availableBalance: Number(data.availableBalance ?? 0) + amount,
+      totalEarnings: Number(data.totalEarnings ?? 0) + amount,
+      presenceEarnings: Number(data.presenceEarnings ?? 0) + amount,
+    };
+    await setDoc(userRef, updatedFields, { merge: true });
+
+    const transaction: Transaction = {
+      id: `txn-pres-${Date.now().toString().slice(-5)}`,
+      userId,
+      reference: `PRES-${Math.floor(10000 + Math.random() * 89999)}`,
+      date: new Date().toISOString().slice(0, 10),
+      description: `Online Presence Reward (${visibleMinutes} min online)`,
+      amount,
+      type: "Online Presence",
+      status: "Completed",
+    };
+    await saveTransactionToFirestore(transaction);
+
+    return updatedFields;
+  } catch (err) {
+    console.warn("Firestore awardOnlinePresenceReward warning:", err);
+    return null;
   }
 }
 

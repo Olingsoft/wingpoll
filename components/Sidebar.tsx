@@ -8,13 +8,13 @@ import {
   Briefcase,
   ClipboardCheck,
   CreditCard,
-  Download,
   HelpCircle,
   History,
   LayoutDashboard,
   LogOut,
   PlayCircle,
   TrendingUp,
+  ShieldCheck,
   User,
   Users,
   X,
@@ -51,9 +51,9 @@ const NAV_ITEMS = [
 ];
 
 const ADMIN_NAV_ITEM = {
-  label: "Software Downloads",
-  href: "/admin/downloads",
-  icon: Download,
+  label: "Admin Panel",
+  href: "/admin",
+  icon: ShieldCheck,
 };
 
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {

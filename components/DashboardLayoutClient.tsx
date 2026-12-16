@@ -7,13 +7,13 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
-  Loader2,
   LogOut,
   MailCheck,
   RefreshCw,
   ShieldAlert,
 } from "lucide-react";
 import { Sidebar } from "@/components/Sidebar";
+import { OnlinePresenceTracker } from "@/components/OnlinePresenceTracker";
 import { DashboardHeader } from "@/components/DashboardHeader";
 import { WingPollLoader } from "@/components/WingPollLoader";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -42,17 +42,13 @@ export default function DashboardLayout({
   const isPrivilegedRole =
     user.role === "admin" || user.role === "agent-admin";
 
-  // Redirect unauthenticated users to /login, and unverified non-admin users strictly to /verify-email
+  // Redirect unauthenticated users to /login
   useEffect(() => {
     if (authLoading) return;
     if (!firebaseUser) {
       router.replace("/login");
-      return;
     }
-    if (!isPrivilegedRole && !emailVerified) {
-      router.replace("/verify-email");
-    }
-  }, [authLoading, firebaseUser, isPrivilegedRole, emailVerified, router]);
+  }, [authLoading, firebaseUser, router]);
 
   const handleQuickResend = async () => {
     try {
@@ -97,11 +93,6 @@ export default function DashboardLayout({
         }
       />
     );
-  }
-
-  // Step 1 Gate: Non-admin users MUST verify their email address on /verify-email first (never stay on /dashboard)
-  if (!isPrivilegedRole && !emailVerified) {
-    return <WingPollLoader message="Redirecting to Email Verification..." />;
   }
 
   const isPendingApproval =
@@ -263,9 +254,12 @@ export default function DashboardLayout({
               </div>
             </div>
           ) : (
-            <Suspense fallback={<WingPollLoader fullScreen={false} />}>
-              {children}
-            </Suspense>
+            <>
+              <Suspense fallback={<WingPollLoader fullScreen={false} />}>
+                {children}
+              </Suspense>
+              <OnlinePresenceTracker />
+            </>
           )}
         </main>
       </div>

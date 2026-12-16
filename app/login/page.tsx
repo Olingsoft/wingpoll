@@ -33,28 +33,15 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const router = useRouter();
-  const {
-    user,
-    firebaseUser,
-    emailVerified,
-    authLoading,
-    updateUserProfile,
-  } = useApp();
+  const { firebaseUser, authLoading, updateUserProfile } = useApp();
   const [authError, setAuthError] = useState<string | null>(null);
   const [isEmailLoading, setIsEmailLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
-  const isPrivilegedRole =
-    user.role === "admin" || user.role === "agent-admin";
-
   useEffect(() => {
     if (authLoading || !firebaseUser) return;
-    if (isPrivilegedRole || emailVerified || firebaseUser.emailVerified) {
-      router.replace("/dashboard");
-    } else {
-      router.replace("/verify-email");
-    }
-  }, [authLoading, firebaseUser, emailVerified, isPrivilegedRole, router]);
+    router.replace("/dashboard");
+  }, [authLoading, firebaseUser, router]);
 
   const {
     register,
@@ -79,10 +66,8 @@ export default function LoginPage() {
         sendVerificationEmail(fbUser).catch(() => {
           // Ignore if a verification email was already sent very recently
         });
-        router.push("/verify-email");
-      } else {
-        router.push("/dashboard");
       }
+      router.push("/dashboard");
     } catch (error) {
       setAuthError(getFirebaseAuthErrorMessage(error));
     } finally {
@@ -103,10 +88,8 @@ export default function LoginPage() {
         sendVerificationEmail(fbUser).catch(() => {
           // Ignore if a verification email was already sent very recently
         });
-        router.push("/verify-email");
-      } else {
-        router.push("/dashboard");
       }
+      router.push("/dashboard");
     } catch (error) {
       setAuthError(getFirebaseAuthErrorMessage(error));
     } finally {

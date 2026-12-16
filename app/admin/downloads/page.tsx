@@ -202,9 +202,9 @@ export default function AdminDownloadsPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
-              href="/dashboard"
+              href="/admin"
               className="p-2 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-100"
-              aria-label="Back to dashboard"
+              aria-label="Back to admin panel"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>

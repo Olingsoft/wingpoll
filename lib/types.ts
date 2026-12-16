@@ -105,6 +105,7 @@ export type TransactionType =
   | "Task Reward"
   | "Referral Reward"
   | "Daily Video Ad"
+  | "Online Presence"
   | "Withdrawal"
   | "Withdrawal Reversal";
 
@@ -197,6 +198,7 @@ export interface UserProfile {
   totalReferrals: number;
   referralEarnings: number;
   taskEarnings: number;
+  presenceEarnings?: number;
   referralCode: string;
   referralLink: string;
   referredByCode?: string;
@@ -228,6 +230,11 @@ export type SoftwarePlatform =
   | "Other";
 
 export type SoftwareFileType = "exe" | "apk" | "msi" | "dmg" | "zip" | "other";
+
+export interface OnlinePresenceSettings {
+  enabled: boolean;
+  kshPerHour: number;
+}
 
 export interface SoftwareDownload {
   id: string;
