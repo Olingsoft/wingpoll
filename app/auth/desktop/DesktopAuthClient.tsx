@@ -105,6 +105,7 @@ export function DesktopAuthClient() {
   const searchParams = useSearchParams();
   const portParam = searchParams.get("port") || "";
   const stateParam = searchParams.get("state") || "";
+  const refParam = (searchParams.get("ref") || "").trim();
 
   const port = Number(portParam);
   const validPort = Number.isInteger(port) && port >= 1024 && port <= 65535;
@@ -315,7 +316,11 @@ export function DesktopAuthClient() {
             <p className="mt-5 text-[11px] text-slate-400 text-center leading-relaxed">
               Don&apos;t have an account?{" "}
               <a
-                href="https://www.wingpoll.co.ke/en-ke/register"
+                href={`https://www.wingpoll.co.ke/en-ke/register${
+                  refParam
+                    ? `?ref=${encodeURIComponent(refParam)}`
+                    : ""
+                }`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-[#16A34A] hover:underline"
@@ -323,6 +328,11 @@ export function DesktopAuthClient() {
                 Create one on wingpoll.co.ke
               </a>{" "}
               first, then come back and sign in.
+              {refParam && (
+                <span className="block mt-1.5 text-[#16A34A] font-semibold">
+                  Referral code {refParam} will be applied.
+                </span>
+              )}
             </p>
           </>
         )}

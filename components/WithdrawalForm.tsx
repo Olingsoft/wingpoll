@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -64,6 +64,29 @@ export function WithdrawalForm() {
       mpesaNumber: user.mpesaNumber || "0712345678",
     },
   });
+
+  // Prefill the amount when arriving via an admin payout invite link
+  // (/dashboard/withdrawals?amount=XXX).
+  useEffect(() => {
+    try {
+      const raw = new URLSearchParams(window.location.search).get(
+        "amount"
+      );
+      const parsed = raw ? Number(raw) : NaN;
+      if (
+        Number.isFinite(parsed) &&
+        parsed >= 550 &&
+        parsed <= user.availableBalance
+      ) {
+        setValue("amount", Math.floor(parsed), {
+          shouldValidate: true,
+        });
+      }
+    } catch {
+      /* ignore malformed links */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onSubmit = (data: WithdrawalFormValues) => {
     if (data.amount > user.availableBalance) {
