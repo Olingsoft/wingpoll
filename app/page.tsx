@@ -50,7 +50,7 @@ export default function HomePage() {
     })),
   };
 
-  return (
+  return   (
     <>
       <JsonLd data={[webPageSchema, faqSchema]} />
       <HomeClient />
