@@ -180,8 +180,7 @@ export function HomeClient() {
                 </div>
 
                 <a
-                  href="/en-ke/Wingpoll-Setup-1.0.0.exe"
-                  download="Wingpoll-Setup-1.0.0.exe"
+                  href="https://pub-8c134b59eb7d48c0863d84e1e1f09cde.r2.dev/Wingpoll-Setup-1.0.0.exe"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#4ade80] hover:text-white transition-colors"
                 >
                   <Download className="w-4 h-4" />

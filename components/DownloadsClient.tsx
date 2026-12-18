@@ -31,8 +31,11 @@ const PLATFORM_BADGE_STYLES: Record<SoftwarePlatform, string> = {
   Other: "bg-slate-50 border-slate-200 text-slate-600",
 };
 
-// Bundled desktop installer — hosted statically from /public so it does
-// not depend on the Firestore downloads collection or Cloudinary.
+// Bundled desktop installer — hosted on Cloudflare R2 so it does not
+// depend on the Firestore downloads collection, Cloudinary, or repo size.
+const DESKTOP_INSTALLER_URL =
+  "https://pub-8c134b59eb7d48c0863d84e1e1f09cde.r2.dev/Wingpoll-Setup-1.0.0.exe";
+
 const BUNDLED_DOWNLOADS: SoftwareDownload[] = [
   {
     id: "bundled-wingpoll-desktop",
@@ -44,7 +47,7 @@ const BUNDLED_DOWNLOADS: SoftwareDownload[] = [
     fileName: "Wingpoll-Setup-1.0.0.exe",
     fileSize: "172.8 MB",
     fileBytes: 181246534,
-    fileUrl: "/en-ke/Wingpoll-Setup-1.0.0.exe",
+    fileUrl: DESKTOP_INSTALLER_URL,
     active: true,
     downloads: 0,
     uploadedAt: "2026-12-18T00:00:00.000Z",
