@@ -29,6 +29,11 @@ export const metadata: Metadata = buildPageMetadata({
     "screen recording for AI training",
     "AI training data Kenya",
     "WingPoll Desktop",
+    "Loggy alternative",
+    "Loggy3 alternative",
+    "apps like Loggy",
+    "screen recording app earn money",
+    "get paid to record screen",
     "WingPoll",
   ],
 });

@@ -5,9 +5,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
+  BadgeCheck,
   CheckCircle2,
   Globe,
   Layers,
+  MonitorPlay,
   ShieldCheck,
   Smartphone,
   Target,
@@ -15,6 +17,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PayoutProof } from "@/components/PayoutProof";
 
 const CORE_VALUES = [
   {
@@ -137,6 +140,77 @@ export default function AboutPage() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* Recording Program & WingPoll Desktop */}
+        <section className="py-14 bg-white border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="text-center max-w-2xl mx-auto">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#16A34A]">
+                Beyond Microtasks
+              </span>
+              <h2 className="text-2xl font-bold text-slate-900 mt-1">
+                The Recording Program &amp; WingPoll Desktop
+              </h2>
+              <p className="text-sm text-slate-600 mt-2">
+                WingPoll also pays members for their screen time. Our Windows
+                desktop app records what you do on your computer to help train
+                AI models — and the Recording Program converts your verified
+                active hours into KSh rewards.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              <div className="bg-[#F8FAFC] border border-slate-200 rounded-lg p-6 sm:p-7 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-md bg-white border border-slate-200 text-[#16A34A] flex items-center justify-center shrink-0">
+                    <MonitorPlay className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900">
+                    WingPoll Desktop
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  A free Windows app that records your on-screen activity as AI
+                  training data. Looking for a Loggy alternative? WingPoll
+                  Desktop offers the same screen-recording-for-rewards model,
+                  built for Kenyan earners with direct M-Pesa withdrawals and an
+                  hourly verification key that keeps recordings genuine.
+                </p>
+                <ul className="space-y-1.5 text-xs text-slate-600">
+                  <li className="flex items-start gap-2">
+                    <BadgeCheck className="w-3.5 h-3.5 text-[#16A34A] mt-0.5 shrink-0" />
+                    Record your screen to help train AI models
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <BadgeCheck className="w-3.5 h-3.5 text-[#16A34A] mt-0.5 shrink-0" />
+                    Hourly Recording Verification Key keeps sessions real
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <BadgeCheck className="w-3.5 h-3.5 text-[#16A34A] mt-0.5 shrink-0" />
+                    Earnings pay out via M-Pesa from KSh 550
+                  </li>
+                </ul>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <Link
+                    href="/recording-program"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-md transition-colors"
+                  >
+                    <span>Recording Program</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/downloads"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#14532D] bg-white border border-emerald-200 hover:bg-emerald-50 rounded-md transition-colors"
+                  >
+                    <span>Download Desktop App</span>
+                  </Link>
+                </div>
+              </div>
+
+              <PayoutProof />
             </div>
           </div>
         </section>

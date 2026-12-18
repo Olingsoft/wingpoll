@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { PublicInfoPage } from "@/components/PublicInfoPage";
 import { RecordingProgramClient } from "@/components/RecordingProgramClient";
+import { RecordingProgramGate } from "@/components/RecordingProgramGate";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -16,6 +17,11 @@ export const metadata: Metadata = buildPageMetadata({
     "online presence rewards",
     "hourly earnings Kenya",
     "WingPoll earn per hour",
+    "WingPoll Desktop",
+    "screen recording earn money",
+    "Loggy alternative",
+    "Loggy3 alternative",
+    "apps like Loggy",
   ],
 });
 
@@ -28,7 +34,8 @@ export default function RecordingProgramPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
-      <PublicInfoPage
+      <RecordingProgramGate>
+        <PublicInfoPage
         badge="Recording Program"
         title="Get Paid for Your Time on WingPoll"
         subtitle="The WingPoll Recording Program rewards you for staying active on the platform. Keep a session open, interact normally, and earn KSh for every hour of verified online time."
@@ -48,6 +55,7 @@ export default function RecordingProgramPage() {
               "Sign in and keep a WingPoll page open and visible.",
               "Interact normally — browse tasks, read guides, or keep the session page active.",
               "Your verified active minutes are converted to KSh and added to your balance automatically.",
+              "On WingPoll Desktop, paste your hourly Recording Verification Key (shown above) to keep recording.",
             ],
           },
           {
@@ -73,13 +81,20 @@ export default function RecordingProgramPage() {
             ],
           },
           {
+            heading: "WingPoll Desktop — a Loggy Alternative",
+            paragraphs: [
+              "If you have been looking for a Loggy alternative, WingPoll Desktop is built for the same idea: record what you do on your computer and get paid for it. The Windows app captures your screen activity as AI training data, while the Recording Program pays you KSh for every verified hour — with payouts sent straight to your M-Pesa. Download it free from the Downloads page, sign in with your WingPoll account, and paste your hourly verification key whenever the app asks.",
+            ],
+          },
+          {
             heading: "Fair Play Rules",
             paragraphs: [
               "The Recording Program is designed for genuine users. Accounts found using bots, auto-clickers, or other manipulation methods may be suspended and unpaid earnings forfeited. If you notice anything unusual with your session timer, contact our support team.",
             ],
           },
         ]}
-      />
+        />
+      </RecordingProgramGate>
     </>
   );
 }

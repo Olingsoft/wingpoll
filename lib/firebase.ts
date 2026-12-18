@@ -1177,6 +1177,68 @@ export async function awardOnlinePresenceReward(
   }
 }
 
+const RECORDING_KEY_TTL_MS = 60 * 60 * 1000; // keys rotate every hour
+const RECORDING_KEY_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+function generateRecordingKey(): string {
+  const group = () =>
+    Array.from(
+      { length: 4 },
+      () =>
+        RECORDING_KEY_CHARS[
+          Math.floor(Math.random() * RECORDING_KEY_CHARS.length)
+        ]
+    ).join("");
+  return `WP-${group()}-${group()}-${group()}`;
+}
+
+/**
+ * Returns the user's current recording verification key, generating and
+ * storing a fresh one in Firestore `users/{userId}` when none exists or
+ * the previous key is older than one hour. Used by the public
+ * /recording-program page; the WingPoll Desktop app verifies pasted keys
+ * against the same fields.
+ */
+export async function getOrCreateRecordingKey(
+  userId: string
+): Promise<{ key: string; issuedAt: string } | null> {
+  try {
+    const userRef = doc(db, "users", userId);
+    const snap = await getDoc(userRef);
+    const data = snap.exists()
+      ? (snap.data() as Partial<UserProfile>)
+      : {};
+
+    const issuedAt = data.recordingKeyIssuedAt || "";
+    const age = issuedAt
+      ? Date.now() - new Date(issuedAt).getTime()
+      : Number.POSITIVE_INFINITY;
+    if (
+      data.recordingKey &&
+      Number.isFinite(age) &&
+      age >= 0 &&
+      age < RECORDING_KEY_TTL_MS
+    ) {
+      return { key: data.recordingKey, issuedAt };
+    }
+
+    const issued = new Date();
+    const key = generateRecordingKey();
+    await setDoc(
+      userRef,
+      {
+        recordingKey: key,
+        recordingKeyIssuedAt: issued.toISOString(),
+      },
+      { merge: true }
+    );
+    return { key, issuedAt: issued.toISOString() };
+  } catch (err) {
+    console.warn("Firestore getOrCreateRecordingKey warning:", err);
+    return null;
+  }
+}
+
 export {
   app,
   auth,

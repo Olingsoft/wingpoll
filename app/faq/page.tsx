@@ -71,6 +71,23 @@ const FAQ_GROUPS = [
       },
     ],
   },
+  {
+    category: "Recording Program & WingPoll Desktop",
+    items: [
+      {
+        q: "What is the WingPoll Recording Program?",
+        a: "The Recording Program pays WingPoll members for verified active time on the platform. Signed-in users see a live hourly rate on the Recording Program page, and earnings are credited to their balance automatically. WingPoll Desktop users confirm their hourly Recording Verification Key to keep recording.",
+      },
+      {
+        q: "Is WingPoll an alternative to Loggy?",
+        a: "Yes — WingPoll Desktop is a Loggy alternative built for Kenya. It records your screen activity to help train AI models, the Recording Program pays you per hour of verified active time, and earnings withdraw via M-Pesa from KSh 550. Download it free from the Downloads page.",
+      },
+      {
+        q: "How do I get paid for recording my screen?",
+        a: "Create a free WingPoll account, download WingPoll Desktop for Windows, and paste the hourly Recording Verification Key shown on the Recording Program page when the app asks. Your verified recording time earns KSh rewards that you can withdraw via M-Pesa.",
+      },
+    ],
+  },
 ];
 
 export default function FaqPage() {

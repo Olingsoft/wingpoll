@@ -2,10 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { LayoutDashboard, Menu, Wallet, X } from "lucide-react";
+import { useApp } from "@/context/AppContext";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { firebaseUser, authLoading, user } = useApp();
+  const isSignedIn = !authLoading && !!firebaseUser;
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
@@ -66,18 +69,42 @@ export function Navbar() {
 
         {/* Auth Actions */}
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="/login"
-            className="px-4 py-2 text-sm font-medium text-slate-700 hover:text-[#16A34A] transition-colors"
-          >
-            Login
-          </Link>
-          <Link
-            href="/register"
-            className="px-4 py-2 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-md shadow-xs transition-colors"
-          >
-            Create Account
-          </Link>
+          {authLoading ? null : isSignedIn ? (
+            <>
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#14532D] bg-[#F0FDF4] border border-emerald-200 rounded-md hover:bg-emerald-100 transition-colors"
+                title="Available balance"
+              >
+                <Wallet className="w-3.5 h-3.5 text-[#16A34A]" />
+                <span className="tabular-nums">
+                  KSh {(user.availableBalance || 0).toLocaleString()}
+                </span>
+              </Link>
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-md shadow-xs transition-colors"
+              >
+                <LayoutDashboard className="w-4 h-4" />
+                Dashboard
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="px-4 py-2 text-sm font-medium text-slate-700 hover:text-[#16A34A] transition-colors"
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                className="px-4 py-2 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-md shadow-xs transition-colors"
+              >
+                Create Account
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile menu button */}
@@ -150,20 +177,43 @@ export function Navbar() {
             </Link>
           </div>
           <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
-            <Link
-              href="/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 text-center py-2 text-sm font-medium text-slate-700 border border-slate-300 rounded-md"
-            >
-              Login
-            </Link>
-            <Link
-              href="/register"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 text-center py-2 text-sm font-semibold text-white bg-[#16A34A] rounded-md"
-            >
-              Create Account
-            </Link>
+            {authLoading ? null : isSignedIn ? (
+              <>
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-sm font-bold text-[#14532D] bg-[#F0FDF4] border border-emerald-200 rounded-md"
+                >
+                  <Wallet className="w-4 h-4 text-[#16A34A]" />
+                  KSh {(user.availableBalance || 0).toLocaleString()}
+                </Link>
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-sm font-semibold text-white bg-[#16A34A] rounded-md"
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                  Dashboard
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 text-center py-2 text-sm font-medium text-slate-700 border border-slate-300 rounded-md"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 text-center py-2 text-sm font-semibold text-white bg-[#16A34A] rounded-md"
+                >
+                  Create Account
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}

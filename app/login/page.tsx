@@ -31,6 +31,14 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
+function getRedirectTarget() {
+  if (typeof window === "undefined") return "/dashboard";
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && next.startsWith("/") && !next.startsWith("//")
+    ? next
+    : "/dashboard";
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const { firebaseUser, authLoading, updateUserProfile } = useApp();
@@ -40,7 +48,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (authLoading || !firebaseUser) return;
-    router.replace("/dashboard");
+    router.replace(getRedirectTarget());
   }, [authLoading, firebaseUser, router]);
 
   const {
@@ -67,7 +75,7 @@ export default function LoginPage() {
           // Ignore if a verification email was already sent very recently
         });
       }
-      router.push("/dashboard");
+      router.push(getRedirectTarget());
     } catch (error) {
       setAuthError(getFirebaseAuthErrorMessage(error));
     } finally {
@@ -89,7 +97,7 @@ export default function LoginPage() {
           // Ignore if a verification email was already sent very recently
         });
       }
-      router.push("/dashboard");
+      router.push(getRedirectTarget());
     } catch (error) {
       setAuthError(getFirebaseAuthErrorMessage(error));
     } finally {

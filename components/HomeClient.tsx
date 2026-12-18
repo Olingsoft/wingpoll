@@ -157,7 +157,10 @@ export function HomeClient() {
                   Access a growing collection of simple digital assignments
                   designed around everyday computer skills. From extracting
                   information and organizing data to processing documents, find
-                  tasks that match your abilities and interests.
+                  tasks that match your abilities and interests. Prefer
+                  screen-based work? WingPoll Desktop records your activity to
+                  help train AI models, and the Recording Program pays you by
+                  the hour for your active time.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3.5 pt-2">

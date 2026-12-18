@@ -54,6 +54,14 @@ const registerSchema = z
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
+function getRedirectTarget() {
+  if (typeof window === "undefined") return "/dashboard";
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && next.startsWith("/") && !next.startsWith("//")
+    ? next
+    : "/dashboard";
+}
+
 export default function RegisterPage() {
   const router = useRouter();
   const {
@@ -95,7 +103,7 @@ export default function RegisterPage() {
     ) {
       return;
     }
-    router.replace("/dashboard");
+    router.replace(getRedirectTarget());
   }, [
     authLoading,
     firebaseUser,
@@ -141,7 +149,7 @@ export default function RegisterPage() {
       await refreshUserProfile();
       setRegisteredSuccess(true);
       setTimeout(() => {
-        router.push("/dashboard");
+        router.push(getRedirectTarget());
       }, 900);
     } catch (error) {
       setAuthError(getFirebaseAuthErrorMessage(error));
@@ -157,7 +165,7 @@ export default function RegisterPage() {
       await refreshUserProfile();
       setRegisteredSuccess(true);
       setTimeout(() => {
-        router.push("/dashboard");
+        router.push(getRedirectTarget());
       }, 700);
     } catch (error) {
       setAuthError(getFirebaseAuthErrorMessage(error));

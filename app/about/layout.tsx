@@ -5,13 +5,17 @@ import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About WingPoll — Digital Microtask Platform in Kenya",
   description:
-    "Learn how WingPoll empowers everyday earners in Kenya with accessible data entry, image transcription, document formatting, and M-Pesa payouts.",
+    "Learn how WingPoll empowers everyday earners in Kenya with accessible data entry, image transcription, document formatting, the screen-recording Recording Program, WingPoll Desktop, and M-Pesa payouts.",
   path: "/about",
   keywords: [
     "About WingPoll",
     "WingPoll Kenya",
     "digital microtasks Kenya",
     "M-Pesa earning platform",
+    "WingPoll Recording Program",
+    "WingPoll Desktop",
+    "screen recording earn money Kenya",
+    "Loggy alternative",
   ],
 });
 

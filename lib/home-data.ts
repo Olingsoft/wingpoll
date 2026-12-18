@@ -24,5 +24,10 @@ export const HOME_FAQS = [
     answer:
       "Every registered user gets a unique referral code and link. When a friend signs up with your link and completes their first 3 approved tasks, you earn a KSh 25 referral reward.",
   },
+  {
+    question: "Is WingPoll an alternative to Loggy?",
+    answer:
+      "Yes. WingPoll Desktop is a Loggy alternative for Kenyan earners — it records your screen activity to help train AI models, pays you per hour of verified active time through the Recording Program, and lets you withdraw earnings via M-Pesa from KSh 550.",
+  },
 ];
 
