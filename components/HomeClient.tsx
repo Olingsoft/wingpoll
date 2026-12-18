@@ -168,10 +168,10 @@ export function HomeClient() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
-                    href="/dashboard/tasks"
+                    href="/recording-program"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/30 rounded-md transition-colors"
                   >
-                    <span>Explore Tasks</span>
+                    <span>Recording Program</span>
                   </Link>
                 </div>
 
