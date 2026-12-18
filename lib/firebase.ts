@@ -679,12 +679,12 @@ export async function linkReferralOnRegistration(
 }
 
 /**
- * Reliably grant the referral reward (default KSh 25) to the referrer's Firestore account
+ * Reliably grant the referral reward (default KSh 20) to the referrer's Firestore account
  * when a referred user is approved by Admin (or completes a task), ensuring it is paid once.
  */
 export async function grantReferralRewardInFirestore(
   referredUserId: string,
-  bonusAmount = 25,
+  bonusAmount = 20,
   incrementTaskCount = false
 ): Promise<{
   referrerId: string;
