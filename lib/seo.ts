@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
   legalName: "WingPoll Microtask Platform",
   url: SITE_URL,
   description:
-    "Earn money online in Kenya with WingPoll — complete simple digital microtasks or record your screen activity to help train AI models using WingPoll Desktop, and withdraw KSh rewards via M-Pesa.",
+    "Earn money online in Kenya with WingPoll — complete digital microtasks or record your screen with WingPoll Desktop to train AI models and earn per hour. Withdraw KSh rewards via M-Pesa.",
   defaultTitle: "WingPoll — Digital Microtask Earning Platform in Kenya",
   ogImage: `${SITE_URL}/hero-bg.jpg`,
   logo: `${SITE_URL}/WingPollLogo.png`,

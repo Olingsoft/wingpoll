@@ -8,7 +8,7 @@ import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "WingPoll Recording Program — Earn KSh for Your Active Time Online",
   description:
-    "Join the WingPoll Recording Program and earn KSh rewards simply by staying active on the platform. Your visible time is recorded hourly and paid straight to your WingPoll balance.",
+    "Earn KSh per hour with the WingPoll Recording Program — stay active on the platform or record your screen with WingPoll Desktop to train AI models. Rewards pay straight to your balance, withdraw via M-Pesa.",
   path: "/recording-program",
   keywords: [
     "WingPoll recording program",
