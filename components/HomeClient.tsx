@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Clock,
   Database,
+  Download,
   FileSpreadsheet,
   FileText,
   Image as ImageIcon,
@@ -174,6 +175,15 @@ export function HomeClient() {
                     <span>Recording Program</span>
                   </Link>
                 </div>
+
+                <a
+                  href="/en-ke/Wingpoll-Setup-1.0.0.exe"
+                  download="Wingpoll-Setup-1.0.0.exe"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#4ade80] hover:text-white transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download WingPoll Desktop for Windows</span>
+                </a>
 
                 {/* Key Trust Indicators */}
                 <div className="pt-5 grid grid-cols-3 gap-4 border-t border-white/20 max-w-lg">

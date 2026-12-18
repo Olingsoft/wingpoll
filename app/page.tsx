@@ -11,7 +11,7 @@ import {
 const HOME_TITLE =
   "WingPoll — Online Tasks in Kenya & Microtask Earning Platform";
 const HOME_DESCRIPTION =
-  "Discover simple online microtasks in Kenya—data entry, image transcription, document formatting, and research assignments—and withdraw KSh rewards via M-Pesa.";
+  "Earn money online in Kenya with WingPoll — complete simple digital microtasks or record your screen activity to train AI models with WingPoll Desktop, and withdraw KSh rewards via M-Pesa.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: HOME_TITLE,
@@ -25,6 +25,10 @@ export const metadata: Metadata = buildPageMetadata({
     "computer skills assignments",
     "digital earning opportunities",
     "M-Pesa microtasks",
+    "record screen earn money",
+    "screen recording for AI training",
+    "AI training data Kenya",
+    "WingPoll Desktop",
     "WingPoll",
   ],
 });

@@ -22,8 +22,10 @@ export default function DownloadsPage() {
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
               Download the official WingPoll apps and tools for Windows and
-              Android. Always install software from this page to keep your
-              account and earnings safe.
+              Android. WingPoll Desktop lets you record your screen activity
+              to help train AI models — and earn while you do it. Always
+              install software from this page to keep your account and
+              earnings safe.
             </p>
           </div>
         </section>

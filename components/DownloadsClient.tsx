@@ -31,6 +31,27 @@ const PLATFORM_BADGE_STYLES: Record<SoftwarePlatform, string> = {
   Other: "bg-slate-50 border-slate-200 text-slate-600",
 };
 
+// Bundled desktop installer — hosted statically from /public so it does
+// not depend on the Firestore downloads collection or Cloudinary.
+const BUNDLED_DOWNLOADS: SoftwareDownload[] = [
+  {
+    id: "bundled-wingpoll-desktop",
+    name: "WingPoll Desktop",
+    description: "Record what you do on your computer and earn.",
+    version: "1.0",
+    platform: "Windows",
+    fileType: "exe",
+    fileName: "Wingpoll-Setup-1.0.0.exe",
+    fileSize: "172.8 MB",
+    fileBytes: 181246534,
+    fileUrl: "/en-ke/Wingpoll-Setup-1.0.0.exe",
+    active: true,
+    downloads: 0,
+    uploadedAt: "2026-12-18T00:00:00.000Z",
+    uploadedBy: "WingPoll",
+  },
+];
+
 export function DownloadsClient() {
   const [downloads, setDownloads] = useState<SoftwareDownload[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,17 +59,27 @@ export function DownloadsClient() {
   useEffect(() => {
     fetchAllDownloadsFromFirestore()
       .then((items) => {
+        const bundledNames = new Set(
+          BUNDLED_DOWNLOADS.map((d) => d.fileName)
+        );
         setDownloads(
-          items
-            .filter((item) => item.active !== false)
-            .sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))
+          [
+            ...BUNDLED_DOWNLOADS,
+            ...items.filter(
+              (item) =>
+                item.active !== false &&
+                !bundledNames.has(item.fileName)
+            ),
+          ].sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))
         );
       })
       .finally(() => setLoading(false));
   }, []);
 
   const handleDownload = (item: SoftwareDownload) => {
-    incrementDownloadCount(item.id);
+    if (!item.id.startsWith("bundled-")) {
+      incrementDownloadCount(item.id);
+    }
     setDownloads((prev) =>
       prev.map((d) =>
         d.id === item.id ? { ...d, downloads: d.downloads + 1 } : d
