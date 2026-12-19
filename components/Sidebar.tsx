@@ -25,13 +25,19 @@ interface SidebarProps {
   onCloseMobile: () => void;
 }
 
-const NAV_ITEMS = [
+const NAV_ITEMS: {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  comingSoon?: boolean;
+}[] = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "Available Tasks", href: "/dashboard/tasks", icon: Briefcase },
   {
     label: "Daily Easy Earning",
     href: "/dashboard/daily-earning",
     icon: PlayCircle,
+    comingSoon: true,
   },
   {
     label: "My Submissions",
@@ -50,7 +56,12 @@ const NAV_ITEMS = [
   { label: "Help & Support", href: "/dashboard/help", icon: HelpCircle },
 ];
 
-const ADMIN_NAV_ITEM = {
+const ADMIN_NAV_ITEM: {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  comingSoon?: boolean;
+} = {
   label: "Admin Panel",
   href: "/admin",
   icon: ShieldCheck,
@@ -133,7 +144,12 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                     active ? "text-[#16A34A]" : "text-slate-400"
                   }`}
                 />
-                <span>{item.label}</span>
+                <span className="flex-1">{item.label}</span>
+                {item.comingSoon && (
+                  <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide bg-amber-50 border border-amber-200 text-amber-700">
+                    Soon
+                  </span>
+                )}
               </Link>
             );
           })}
