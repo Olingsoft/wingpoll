@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: [
     "Contact WingPoll",
     "WingPoll support",
-    "support@wingpoll.co.ke",
+    "wingpoll.info@yahoo.com",
     "WingPoll Nairobi",
   ],
 });

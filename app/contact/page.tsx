@@ -83,9 +83,12 @@ export default function ContactPage() {
                     <p className="text-xs text-slate-500 mt-0.5">
                       For account inquiries, task moderation, and payouts:
                     </p>
-                    <p className="text-xs font-semibold text-[#16A34A] mt-1">
-                      support@wingpoll.co.ke
-                    </p>
+                    <a
+                      href="mailto:wingpoll.info@yahoo.com"
+                      className="text-xs font-semibold text-[#16A34A] mt-1 inline-block hover:underline"
+                    >
+                      wingpoll.info@yahoo.com
+                    </a>
                   </div>
                 </div>
 

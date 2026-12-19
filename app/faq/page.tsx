@@ -76,7 +76,7 @@ const FAQ_GROUPS = [
     items: [
       {
         q: "What is the WingPoll Recording Program?",
-        a: "The Recording Program pays WingPoll members for verified active time on the platform. Signed-in users see a live hourly rate on the Recording Program page, and earnings are credited to their balance automatically. WingPoll Desktop users confirm their hourly Recording Verification Key to keep recording.",
+        a: "The Recording Program pays WingPoll members for verified active time on the platform. Signed-in users see a live hourly rate on the Recording Program page, and earnings are credited to their balance automatically — on both the website and WingPoll Desktop.",
       },
       {
         q: "Is WingPoll an alternative to Loggy?",
@@ -84,7 +84,7 @@ const FAQ_GROUPS = [
       },
       {
         q: "How do I get paid for recording my screen?",
-        a: "Create a free WingPoll account, download WingPoll Desktop for Windows, and paste the hourly Recording Verification Key shown on the Recording Program page when the app asks. Your verified recording time earns KSh rewards that you can withdraw via M-Pesa.",
+        a: "Create a free WingPoll account, download WingPoll Desktop for Windows, and sign in with your WingPoll account. Your verified recording time earns KSh rewards that you can withdraw via M-Pesa.",
       },
     ],
   },

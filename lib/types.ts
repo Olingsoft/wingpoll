@@ -210,8 +210,6 @@ export interface UserProfile {
   assignedAgentName?: string;
   assignedAgentEmail?: string;
   dailyAdHistory?: Record<string, string[]>;
-  recordingKey?: string;
-  recordingKeyIssuedAt?: string;
   joinedDate: string;
   status: UserAccountStatus;
 }

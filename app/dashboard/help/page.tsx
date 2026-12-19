@@ -118,7 +118,12 @@ export default function HelpSupportPage() {
             </div>
             <div className="flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-[#16A34A]" />
-              <span>support@wingpoll.co.ke</span>
+              <a
+                href="mailto:wingpoll.info@yahoo.com"
+                className="hover:underline"
+              >
+                wingpoll.info@yahoo.com
+              </a>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-[#16A34A]" />

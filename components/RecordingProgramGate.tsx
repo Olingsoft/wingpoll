@@ -35,8 +35,8 @@ export function RecordingProgramGate({
               </h1>
               <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
                 The Recording Program is available to WingPoll members only.
-                Sign in or create a free account to view your hourly
-                verification key and start earning.
+                Sign in or create a free account to view the live hourly rate
+                and start earning.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">

@@ -176,8 +176,8 @@ export default function AboutPage() {
                   A free Windows app that records your on-screen activity as AI
                   training data. Looking for a Loggy alternative? WingPoll
                   Desktop offers the same screen-recording-for-rewards model,
-                  built for Kenyan earners with direct M-Pesa withdrawals and an
-                  hourly verification key that keeps recordings genuine.
+                  built for Kenyan earners with direct M-Pesa withdrawals and
+                  automatic tracking that keeps recordings genuine.
                 </p>
                 <ul className="space-y-1.5 text-xs text-slate-600">
                   <li className="flex items-start gap-2">
@@ -186,7 +186,7 @@ export default function AboutPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <BadgeCheck className="w-3.5 h-3.5 text-[#16A34A] mt-0.5 shrink-0" />
-                    Hourly Recording Verification Key keeps sessions real
+                    Automatic tracking keeps sessions real
                   </li>
                   <li className="flex items-start gap-2">
                     <BadgeCheck className="w-3.5 h-3.5 text-[#16A34A] mt-0.5 shrink-0" />
