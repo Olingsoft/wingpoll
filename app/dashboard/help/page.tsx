@@ -119,10 +119,10 @@ export default function HelpSupportPage() {
             <div className="flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-[#16A34A]" />
               <a
-                href="mailto:wingpoll.info@yahoo.com"
+                href="mailto:wingpollteam@yahoo.com"
                 className="hover:underline"
               >
-                wingpoll.info@yahoo.com
+                wingpollteam@yahoo.com
               </a>
             </div>
             <div className="flex items-center gap-2">

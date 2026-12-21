@@ -64,7 +64,7 @@ export function Footer() {
             </p>
             <p className="text-xs text-slate-400">Nairobi, Kenya</p>
             <a
-              href="mailto:wingpoll.info@yahoo.com"
+              href="mailto:wingpollteam@yahoo.com"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#16A34A] transition-colors"
             >
               <svg
@@ -80,7 +80,7 @@ export function Footer() {
                 <rect width="20" height="16" x="2" y="4" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
-              wingpoll.info@yahoo.com
+              wingpollteam@yahoo.com
             </a>
             <div className="flex items-center gap-2.5 pt-1">
               {SOCIAL_LINKS.map((social) => (

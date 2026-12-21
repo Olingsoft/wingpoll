@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
           {
             heading: "4. Your Rights & Contact",
             paragraphs: [
-              "You may review and update your profile details from your dashboard or request account deletion or data clarification by contacting wingpoll.info@yahoo.com.",
+              "You may review and update your profile details from your dashboard or request account deletion or data clarification by contacting wingpollteam@yahoo.com.",
             ],
           },
         ]}

@@ -27,7 +27,7 @@ export const SITE_CONFIG = {
   ogImage: `${SITE_URL}/hero-bg.jpg`,
   logo: `${SITE_URL}/WingPollLogo.png`,
   icon: `${SITE_URL}/icon.png`,
-  email: "wingpoll.info@yahoo.com",
+  email: "wingpollteam@yahoo.com",
   locale: "en_KE",
   twitterHandle: "@wingpoll",
 } as const;

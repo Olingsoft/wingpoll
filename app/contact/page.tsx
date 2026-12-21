@@ -84,10 +84,10 @@ export default function ContactPage() {
                       For account inquiries, task moderation, and payouts:
                     </p>
                     <a
-                      href="mailto:wingpoll.info@yahoo.com"
+                      href="mailto:wingpollteam@yahoo.com"
                       className="text-xs font-semibold text-[#16A34A] mt-1 inline-block hover:underline"
                     >
-                      wingpoll.info@yahoo.com
+                      wingpollteam@yahoo.com
                     </a>
                   </div>
                 </div>
