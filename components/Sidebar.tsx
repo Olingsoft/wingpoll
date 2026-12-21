@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useApp } from "@/context/AppContext";
+import { useUnreadMessageCount } from "@/lib/useUnreadMessages";
 import {
   Briefcase,
   ClipboardCheck,
@@ -12,6 +13,7 @@ import {
   History,
   LayoutDashboard,
   LogOut,
+  MessageCircle,
   PlayCircle,
   TrendingUp,
   ShieldCheck,
@@ -44,6 +46,7 @@ const NAV_ITEMS: {
     href: "/dashboard/submissions",
     icon: ClipboardCheck,
   },
+  { label: "Messages", href: "/dashboard/messages", icon: MessageCircle },
   { label: "Earnings", href: "/dashboard/earnings", icon: TrendingUp },
   { label: "Referrals", href: "/dashboard/referrals", icon: Users },
   { label: "Withdrawals", href: "/dashboard/withdrawals", icon: CreditCard },
@@ -73,6 +76,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const { logoutUser, user } = useApp();
   const isPrivileged = user.role === "admin" || user.role === "agent-admin";
   const navItems = isPrivileged ? [...NAV_ITEMS, ADMIN_NAV_ITEM] : NAV_ITEMS;
+  const unreadMessages = useUnreadMessageCount(user?.id);
 
   const handleLogout = async () => {
     await logoutUser();
@@ -145,6 +149,12 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                   }`}
                 />
                 <span className="flex-1">{item.label}</span>
+                {item.href === "/dashboard/messages" &&
+                  unreadMessages > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold min-w-[18px] text-center">
+                      {unreadMessages}
+                    </span>
+                  )}
                 {item.comingSoon && (
                   <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide bg-amber-50 border border-amber-200 text-amber-700">
                     Soon

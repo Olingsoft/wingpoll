@@ -2,8 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { Calendar, Menu, Wallet } from "lucide-react";
+import { Calendar, Menu, MessageCircle, Wallet } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { useUnreadMessageCount } from "@/lib/useUnreadMessages";
 import { NotificationDropdown } from "./NotificationDropdown";
 
 interface DashboardHeaderProps {
@@ -12,6 +13,7 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({ onOpenMobileSidebar }: DashboardHeaderProps) {
   const { user } = useApp();
+  const unreadMessages = useUnreadMessageCount(user?.id);
 
   const formattedDate = new Date().toLocaleDateString("en-KE", {
     weekday: "long",
@@ -51,6 +53,20 @@ export function DashboardHeader({ onOpenMobileSidebar }: DashboardHeaderProps) {
         >
           <Wallet className="w-3.5 h-3.5 text-[#16A34A]" />
           <span>Balance: KSh {user.availableBalance.toLocaleString()}</span>
+        </Link>
+
+        {/* Direct Messages */}
+        <Link
+          href="/dashboard/messages"
+          className="relative p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+          aria-label="Messages"
+        >
+          <MessageCircle className="w-5 h-5" />
+          {unreadMessages > 0 && (
+            <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+              {unreadMessages}
+            </span>
+          )}
         </Link>
 
         {/* Notifications */}

@@ -30,6 +30,7 @@ import {
 } from "firebase/firestore";
 import {
   Advertisement,
+  ChatMessage,
   NotificationItem,
   OnlinePresenceSettings,
   ReferralRecord,
@@ -591,6 +592,64 @@ export async function fetchAllNotificationsFromFirestore(): Promise<
     return list;
   } catch {
     return [];
+  }
+}
+
+/**
+ * Chat messages collection helpers (earner <-> admin support chat)
+ */
+export async function sendChatMessageToFirestore(msg: ChatMessage) {
+  try {
+    const cleanMsg = JSON.parse(JSON.stringify(msg));
+    await setDoc(doc(db, "chat_messages", msg.id), cleanMsg, { merge: true });
+  } catch (err) {
+    console.warn("Firestore sendChatMessageToFirestore warning:", err);
+  }
+}
+
+export async function fetchChatMessagesForUserFromFirestore(
+  userId: string
+): Promise<ChatMessage[]> {
+  try {
+    const q = query(
+      collection(db, "chat_messages"),
+      where("threadId", "==", userId)
+    );
+    const snap = await getDocs(q);
+    const list: ChatMessage[] = [];
+    snap.forEach((docSnap) => {
+      list.push(docSnap.data() as ChatMessage);
+    });
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchAllChatMessagesFromFirestore(): Promise<
+  ChatMessage[]
+> {
+  try {
+    const snap = await getDocs(collection(db, "chat_messages"));
+    const list: ChatMessage[] = [];
+    snap.forEach((docSnap) => {
+      list.push(docSnap.data() as ChatMessage);
+    });
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+export async function markChatMessagesReadInFirestore(ids: string[]) {
+  try {
+    await Promise.all(
+      ids.map((id) =>
+        setDoc(doc(db, "chat_messages", id), { read: true }, { merge: true })
+      )
+    );
+  } catch {
+    // Ignore
   }
 }
 
