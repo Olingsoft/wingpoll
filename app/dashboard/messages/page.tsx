@@ -32,6 +32,7 @@ export default function MessagesPage() {
   const [reply, setReply] = useState("");
   const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [chatError, setChatError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -100,9 +101,16 @@ export default function MessagesPage() {
     };
 
     setSending(true);
+    setChatError(null);
     setReply("");
     setMessages((prev) => [...prev, msg]);
-    await sendChatMessageToFirestore(msg);
+    try {
+      await sendChatMessageToFirestore(msg);
+    } catch {
+      setMessages((prev) => prev.filter((m) => m.id !== msg.id));
+      setReply(text);
+      setChatError("Message failed to send. Please try again.");
+    }
     setSending(false);
     scrollToBottom();
   };
@@ -189,6 +197,13 @@ export default function MessagesPage() {
         </div>
 
         {/* Compose */}
+        {chatError && (
+          <div className="px-3.5 pt-3">
+            <p className="text-[11px] font-semibold text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-1.5">
+              {chatError}
+            </p>
+          </div>
+        )}
         <form
           onSubmit={handleSend}
           className="border-t border-slate-100 p-3.5 flex items-end gap-2"

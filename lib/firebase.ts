@@ -599,12 +599,8 @@ export async function fetchAllNotificationsFromFirestore(): Promise<
  * Chat messages collection helpers (earner <-> admin support chat)
  */
 export async function sendChatMessageToFirestore(msg: ChatMessage) {
-  try {
-    const cleanMsg = JSON.parse(JSON.stringify(msg));
-    await setDoc(doc(db, "chat_messages", msg.id), cleanMsg, { merge: true });
-  } catch (err) {
-    console.warn("Firestore sendChatMessageToFirestore warning:", err);
-  }
+  const cleanMsg = JSON.parse(JSON.stringify(msg));
+  await setDoc(doc(db, "chat_messages", msg.id), cleanMsg, { merge: true });
 }
 
 export async function fetchChatMessagesForUserFromFirestore(
@@ -621,7 +617,8 @@ export async function fetchChatMessagesForUserFromFirestore(
       list.push(docSnap.data() as ChatMessage);
     });
     return list;
-  } catch {
+  } catch (err) {
+    console.warn("Firestore fetchChatMessagesForUser warning:", err);
     return [];
   }
 }
@@ -636,7 +633,8 @@ export async function fetchAllChatMessagesFromFirestore(): Promise<
       list.push(docSnap.data() as ChatMessage);
     });
     return list;
-  } catch {
+  } catch (err) {
+    console.warn("Firestore fetchAllChatMessages warning:", err);
     return [];
   }
 }
