@@ -101,6 +101,10 @@ export const metadata: Metadata = {
     shortcut: "/en-ke/icon.png",
     apple: "/en-ke/apple-icon.png",
   },
+  other: {
+    "6a97888e-site-verification":
+      "9639c0312276efd9df68f9fa827c500b",
+  },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? {
         verification: {
