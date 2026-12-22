@@ -207,6 +207,26 @@ export function HomeClient() {
           </div>
         </section>
 
+        <section
+          aria-label="Task review support note"
+          className="border-b border-amber-200 bg-amber-50 py-3"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-start sm:items-center gap-3 text-xs text-amber-900">
+            <Clock className="mt-0.5 sm:mt-0 h-4 w-4 shrink-0 text-amber-600" />
+            <p>
+              <span className="font-semibold">Task review delay?</span> If your
+              submission is taking longer than expected, email{" "}
+              <a
+                href="mailto:wingpollteam@yahoo.com"
+                className="font-semibold underline hover:text-amber-700"
+              >
+                wingpollteam@yahoo.com
+              </a>{" "}
+              with your account email and task details.
+            </p>
+          </div>
+        </section>
+
         {/* TOP LEADERBOARD AD SPACE */}
         <section
           aria-label="Sponsored Leaderboard"

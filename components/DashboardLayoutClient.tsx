@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Clock,
   LogOut,
+  Mail,
   MailCheck,
   RefreshCw,
   ShieldAlert,
@@ -255,6 +256,22 @@ export default function DashboardLayout({
             </div>
           ) : (
             <>
+              {!isPrivilegedRole && (
+                <div className="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                  <p>
+                    <span className="font-semibold">Task review delay?</span> If
+                    your submission is taking longer than expected, email{" "}
+                    <a
+                      href="mailto:wingpollteam@yahoo.com"
+                      className="font-semibold underline hover:text-amber-700"
+                    >
+                      wingpollteam@yahoo.com
+                    </a>{" "}
+                    with your account email and task details.
+                  </p>
+                </div>
+              )}
               <Suspense fallback={<WingPollLoader fullScreen={false} />}>
                 {children}
               </Suspense>
