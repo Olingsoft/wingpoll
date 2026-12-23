@@ -1,5 +1,6 @@
-import React from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -26,11 +27,17 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  const posts = await getPublishedBlogs();
-  return posts.map((post) => ({ slug: post.slug }));
+// Marks this route as dynamic at request time so generateMetadata can
+// resolve Firestore-backed post data (Cache Components blocks it during
+// prerender otherwise).
+async function DynamicMarker() {
+  await connection();
+  return null;
 }
 
+// No generateStaticParams: blog posts live in Firestore, so this route
+// renders on demand. That keeps generateMetadata's runtime fetch legal —
+// Cache Components blocks it during prerender otherwise.
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
@@ -90,6 +97,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+      <Suspense fallback={null}>
+        <DynamicMarker />
+      </Suspense>
       <JsonLd data={[breadcrumbSchema, blogPostingSchema]} />
       <Navbar />
 

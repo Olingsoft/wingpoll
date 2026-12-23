@@ -253,11 +253,17 @@ export default function DashboardLayout({
               </p>
               <div className="flex items-center justify-center gap-3 pt-1">
                 <a
-                  href="mailto:wingpollteam@yahoo.com"
+                  href={`https://mail.google.com/mail/?view=cm&to=wingpollteam@yahoo.com&su=${encodeURIComponent(
+                    `Suspended Account — ${user.email || "WingPoll Earner"}`
+                  )}&body=${encodeURIComponent(
+                    `Hi WingPoll team,\n\nMy account (${user.email || ""}) has been suspended and I would like to request a review.\n\nThank you.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-md transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>Contact Support</span>
+                  <span>Contact Support via Gmail</span>
                 </a>
                 <button
                   type="button"

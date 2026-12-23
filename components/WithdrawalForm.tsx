@@ -169,12 +169,6 @@ export function WithdrawalForm() {
               </p>
             </div>
           </div>
-          <Link
-            href="/admin"
-            className="px-3 py-1.5 text-xs font-semibold bg-[#16A34A] text-white rounded-md hover:bg-[#15803d] shrink-0 text-center"
-          >
-            Approve in Admin →
-          </Link>
         </div>
       )}
 

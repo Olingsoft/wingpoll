@@ -16,7 +16,6 @@ import {
   MessageCircle,
   PlayCircle,
   TrendingUp,
-  ShieldCheck,
   User,
   Users,
   X,
@@ -59,23 +58,10 @@ const NAV_ITEMS: {
   { label: "Help & Support", href: "/dashboard/help", icon: HelpCircle },
 ];
 
-const ADMIN_NAV_ITEM: {
-  label: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-  comingSoon?: boolean;
-} = {
-  label: "Admin Panel",
-  href: "/admin",
-  icon: ShieldCheck,
-};
-
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { logoutUser, user } = useApp();
-  const isPrivileged = user.role === "admin" || user.role === "agent-admin";
-  const navItems = isPrivileged ? [...NAV_ITEMS, ADMIN_NAV_ITEM] : NAV_ITEMS;
   const unreadMessages = useUnreadMessageCount(user?.id);
 
   const handleLogout = async () => {
@@ -129,7 +115,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
           <div className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             Workspace
           </div>
-          {navItems.map((item) => {
+          {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
             return (
