@@ -14,6 +14,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { Sidebar } from "@/components/Sidebar";
+import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { OnlinePresenceTracker } from "@/components/OnlinePresenceTracker";
 import { DashboardHeader } from "@/components/DashboardHeader";
 import { WingPollLoader } from "@/components/WingPollLoader";
@@ -50,6 +51,16 @@ export default function DashboardLayout({
       router.replace("/login");
     }
   }, [authLoading, firebaseUser, router]);
+
+  // Poll account status so an admin suspension takes effect
+  // within ~60s without requiring the user to log out/in.
+  useEffect(() => {
+    if (authLoading || isPrivilegedRole) return;
+    const timer = setInterval(() => {
+      void refreshUserProfile();
+    }, 60_000);
+    return () => clearInterval(timer);
+  }, [authLoading, isPrivilegedRole, refreshUserProfile]);
 
   const handleQuickResend = async () => {
     try {
@@ -99,6 +110,8 @@ export default function DashboardLayout({
   const isPendingApproval =
     firebaseUser && !isPrivilegedRole && user.status !== "Active";
   const isPending = user.status === "Pending Approval";
+  const isSuspended = user.status === "Suspended";
+  const isRejected = user.status === "Rejected";
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC]">
@@ -117,6 +130,9 @@ export default function DashboardLayout({
         <DashboardHeader
           onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
         />
+
+        {/* Admin announcement — visible on every dashboard page */}
+        <AnnouncementBanner />
 
         {/* Top Approval Banner when email is verified but account is still waiting for Admin approval */}
         {isPendingApproval && (
@@ -211,7 +227,47 @@ export default function DashboardLayout({
         )}
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {isPendingApproval ? (
+          {isSuspended || isRejected ? (
+            <div className="max-w-xl mx-auto mt-10 bg-white border border-red-200 rounded-lg p-8 shadow-xs space-y-5 text-center">
+              <div className="w-12 h-12 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center mx-auto">
+                <ShieldAlert className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <h2 className="text-base font-bold text-slate-900">
+                  {isSuspended ? "Account Suspended" : "Application Not Approved"}
+                </h2>
+                <p className="text-xs text-slate-500">{user.email}</p>
+              </div>
+              <div className="flex items-center justify-center">
+                <StatusBadge status={user.status} />
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {isSuspended
+                  ? "Your WingPoll earner account has been suspended by an administrator. Tasks, referrals, submissions, withdrawals, and all earning features are disabled while this account is suspended. If you believe this is a mistake, please contact WingPoll support."
+                  : "Your WingPoll earner application was not approved. If you believe this is a mistake, please contact WingPoll support."}
+              </p>
+              <div className="flex items-center justify-center gap-3 pt-1">
+                <a
+                  href="mailto:wingpollteam@yahoo.com"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-md transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Contact Support</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await logoutUser();
+                    router.push("/login");
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          ) : isPendingApproval ? (
             <div className="max-w-xl mx-auto mt-6 bg-white border border-slate-200 rounded-lg p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">

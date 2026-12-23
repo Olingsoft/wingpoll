@@ -31,8 +31,10 @@ import {
 import {
   Advertisement,
   ChatMessage,
+  MaintenanceSettings,
   NotificationItem,
   OnlinePresenceSettings,
+  SiteAnnouncement,
   ReferralRecord,
   SoftwareDownload,
   Submission,
@@ -1185,6 +1187,45 @@ export async function saveOnlinePresenceSettings(
   } catch (err) {
     console.warn("Firestore saveOnlinePresenceSettings warning:", err);
   }
+}
+
+/**
+ * Site-wide announcement banner + maintenance mode.
+ * Docs: `settings/announcement`, `settings/maintenance` — publicly readable,
+ * writable only by admins (see firestore.rules).
+ */
+export async function fetchSiteAnnouncement(): Promise<SiteAnnouncement> {
+  try {
+    const snap = await getDoc(doc(db, "settings", "announcement"));
+    if (snap.exists()) {
+      const data = snap.data();
+      return {
+        message: String(data.message ?? ""),
+        active: Boolean(data.active),
+        updatedAt: data.updatedAt,
+      };
+    }
+  } catch {
+    // Ignore
+  }
+  return { message: "", active: false };
+}
+
+export async function fetchMaintenanceSettings(): Promise<MaintenanceSettings> {
+  try {
+    const snap = await getDoc(doc(db, "settings", "maintenance"));
+    if (snap.exists()) {
+      const data = snap.data();
+      return {
+        enabled: Boolean(data.enabled),
+        message: String(data.message ?? ""),
+        updatedAt: data.updatedAt,
+      };
+    }
+  } catch {
+    // Ignore
+  }
+  return { enabled: false, message: "" };
 }
 
 /**
