@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   AlertCircle,
   CheckCircle2,
@@ -27,6 +27,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const {
     user,
@@ -112,6 +113,10 @@ export default function DashboardLayout({
   const isPending = user.status === "Pending Approval";
   const isSuspended = user.status === "Suspended";
   const isRejected = user.status === "Rejected";
+  // Suspended/rejected users may view the dashboard home page (with a
+  // prominent notice) but every other dashboard route is blocked.
+  const accountBlocked = isSuspended || isRejected;
+  const isDashboardHome = pathname === "/dashboard";
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC]">
@@ -135,7 +140,7 @@ export default function DashboardLayout({
         <AnnouncementBanner />
 
         {/* Top Approval Banner when email is verified but account is still waiting for Admin approval */}
-        {isPendingApproval && (
+        {isPendingApproval && !accountBlocked && (
           <div className="bg-amber-50 border-b border-amber-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900">
             <div className="flex items-center gap-2.5">
               {isPending ? (
@@ -227,7 +232,7 @@ export default function DashboardLayout({
         )}
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {isSuspended || isRejected ? (
+          {accountBlocked && !isDashboardHome ? (
             <div className="max-w-xl mx-auto mt-10 bg-white border border-red-200 rounded-lg p-8 shadow-xs space-y-5 text-center">
               <div className="w-12 h-12 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center mx-auto">
                 <ShieldAlert className="w-6 h-6" />
@@ -267,7 +272,7 @@ export default function DashboardLayout({
                 </button>
               </div>
             </div>
-          ) : isPendingApproval ? (
+          ) : isPendingApproval && !accountBlocked ? (
             <div className="max-w-xl mx-auto mt-6 bg-white border border-slate-200 rounded-lg p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
@@ -312,7 +317,20 @@ export default function DashboardLayout({
             </div>
           ) : (
             <>
-              {!isPrivilegedRole && (
+              {accountBlocked && (
+                <div className="mb-6 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-900">
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+                  <p>
+                    <span className="font-semibold">
+                      Your account is {user.status}.
+                    </span>{" "}
+                    {isSuspended
+                      ? "Tasks, referrals, submissions, withdrawals, and all earning features are disabled. Only this dashboard overview is visible — please contact support if you believe this is a mistake."
+                      : "Your application was not approved. Please contact WingPoll support if you believe this is a mistake."}
+                  </p>
+                </div>
+              )}
+              {!isPrivilegedRole && !accountBlocked && (
                 <div className="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                   <p>
@@ -331,7 +349,7 @@ export default function DashboardLayout({
               <Suspense fallback={<WingPollLoader fullScreen={false} />}>
                 {children}
               </Suspense>
-              <OnlinePresenceTracker />
+              {!accountBlocked && <OnlinePresenceTracker />}
             </>
           )}
         </main>
