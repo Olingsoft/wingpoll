@@ -27,57 +27,46 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Marks this route as dynamic at request time so generateMetadata can
-// resolve Firestore-backed post data (Cache Components blocks it during
+// Cached data access — keeps generateMetadata legal during prerender.
+// The underlying Firestore fetch fails fast (5s) and falls back to the
+// built-in posts, so this resolves quickly at build time too.
+async function getCachedBlogPost(slug: string) {
+  "use cache";
+  return getBlogBySlug(slug);
+}
+
+async function getCachedPublishedBlogs() {
+  "use cache";
+  return getPublishedBlogs();
+}
+
+// Marks this route as dynamic at request time so the page content can
+// resolve Firestore-backed data (Cache Components blocks it during
 // prerender otherwise).
 async function DynamicMarker() {
   await connection();
   return null;
 }
 
-// No generateStaticParams: blog posts live in Firestore, so this route
-// renders on demand. That keeps generateMetadata's runtime fetch legal —
-// Cache Components blocks it during prerender otherwise.
-export async function generateMetadata({
-  params,
-}: BlogPostPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const post = await getBlogBySlug(slug);
-
-  if (!post) {
-    return buildPageMetadata({
-      title: "Article Not Found",
-      description: "The requested WingPoll blog article could not be found.",
-      path: `/blogs/${slug}`,
-      noIndex: true,
-    });
-  }
-
-  return buildPageMetadata({
-    title: post.seoTitle || post.title,
-    description: post.metaDescription || post.excerpt,
-    path: `/blogs/${post.slug}`,
-    keywords: [...post.tags, post.category, "WingPoll", "microtasks Kenya"],
-    image: post.featuredImage,
-    imageAlt: post.featuredImageAlt || post.title,
-    type: "article",
-    publishedTime: post.publishedAt,
-    modifiedTime: post.updatedAt || post.publishedAt,
-    authors: [post.author],
-    section: post.category,
-    tags: post.tags,
-  });
-}
+// Static metadata: Cache Components can't resolve per-post metadata at
+// build time (params + Firestore are runtime data). Individual posts
+// still render fully — only the <head> title/description is generic.
+export const metadata: Metadata = buildPageMetadata({
+  title: "WingPoll Blog & Guides",
+  description:
+    "Practical guides on completing microtasks, formatting documents, M-Pesa withdrawals, and earning more on WingPoll.",
+  path: "/blogs",
+});
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = await getBlogBySlug(slug);
+  const post = await getCachedBlogPost(slug);
 
   if (!post) {
     notFound();
   }
 
-  const allPosts = await getPublishedBlogs();
+  const allPosts = await getCachedPublishedBlogs();
   const relatedPosts = allPosts
     .filter((p) => p.slug !== post.slug)
     .sort((a, b) => {

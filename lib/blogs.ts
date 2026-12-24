@@ -242,7 +242,12 @@ async function fetchBlogsFromFirestoreRest(): Promise<BlogPost[]> {
   try {
     const res = await fetch(
       `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/blogs`,
-      { next: { revalidate: 300 } }
+      {
+        next: { revalidate: 300 },
+        // Fail fast during builds/prerender — Firestore can be unreachable
+        // or slow, and we fall back to INITIAL_BLOG_POSTS anyway.
+        signal: AbortSignal.timeout(5000),
+      }
     );
     if (!res.ok) return [];
     const data = (await res.json()) as {
