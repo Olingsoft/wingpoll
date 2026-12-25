@@ -258,6 +258,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     taskId: string,
     submittedData: Submission["submittedData"]
   ): Submission => {
+    // One submission per user per task — return the existing record
+    // instead of creating a duplicate (also prevents double slot/balance
+    // deductions if the UI guard is bypassed).
+    const existingSubmission = submissions.find(
+      (s) => s.userId === user.id && s.taskId === taskId
+    );
+    if (existingSubmission) return existingSubmission;
+
     const task = tasks.find((t) => t.id === taskId);
     const reward = task ? task.reward : 0;
     const newSub: Submission = {
