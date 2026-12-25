@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { BlogPost } from "./types";
 
 export const ROOT_DOMAIN = (
   process.env.NEXT_PUBLIC_ROOT_URL || "https://www.wingpoll.co.ke"
@@ -178,11 +177,6 @@ export function buildWebSiteSchema() {
     url: SITE_URL,
     description: SITE_CONFIG.description,
     inLanguage: "en-KE",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/blogs?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -226,44 +220,4 @@ export function buildWebPageSchema({
   };
 }
 
-export function buildBlogPostingSchema(post: BlogPost) {
-  const url = buildCanonicalUrl(`/blogs/${post.slug}`);
-  const imageUrl = post.featuredImage.startsWith("http")
-    ? post.featuredImage
-    : `${SITE_URL}${
-        post.featuredImage.startsWith("/")
-          ? post.featuredImage
-          : `/${post.featuredImage}`
-      }`;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": url,
-    },
-    headline: post.seoTitle || post.title,
-    description: post.metaDescription || post.excerpt,
-    image: [imageUrl],
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt || post.publishedAt,
-    author: {
-      "@type": "Person",
-      name: post.author,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      logo: {
-        "@type": "ImageObject",
-        url: SITE_CONFIG.logo,
-      },
-    },
-    articleSection: post.category,
-    keywords: post.tags.join(", "),
-    inLanguage: "en-KE",
-    url,
-  };
-}
 

@@ -44,7 +44,7 @@ const DEFAULT_DAILY_VIDEO_ADS: DailyVideoAdItem[] = [
     durationSeconds: 15,
     reward: 10,
     ctaText: "Explore Partner Offer",
-    ctaUrl: "https://www.wingpoll.co.ke/en-ke/blogs",
+    ctaUrl: "https://www.wingpoll.co.ke/en-ke/task-guidelines",
   },
   {
     id: "daily-video-2",

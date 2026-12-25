@@ -583,12 +583,6 @@ export function HomeClient() {
                   resources.
                 </p>
               </div>
-              <Link
-                href="/blogs"
-                className="text-xs font-semibold text-[#16A34A] hover:underline"
-              >
-                Read All Earner Guides →
-              </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <Link

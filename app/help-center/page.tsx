@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, CheckCircle2, CreditCard, ShieldCheck } from "lucide-react";
+import { CheckCircle2, CreditCard, ShieldCheck } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { PublicInfoPage } from "@/components/PublicInfoPage";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
@@ -36,12 +36,6 @@ const HELP_CARDS = [
     description: "Minimum KSh 550 threshold, payout timing, and number setup.",
     href: "/faq",
     icon: CreditCard,
-  },
-  {
-    title: "Guides & Tutorials",
-    description: "Detailed walkthroughs on our official WingPoll blog.",
-    href: "/blogs",
-    icon: BookOpen,
   },
 ];
 

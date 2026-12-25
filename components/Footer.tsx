@@ -163,11 +163,6 @@ export function Footer() {
               </h4>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
                 <li>
-                  <Link href="/blogs" className="hover:text-[#16A34A]">
-                    Blog
-                  </Link>
-                </li>
-                <li>
                   <Link href="/help-center" className="hover:text-[#16A34A]">
                     Help Center
                   </Link>

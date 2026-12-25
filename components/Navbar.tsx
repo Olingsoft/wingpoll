@@ -48,12 +48,6 @@ export function Navbar() {
             About us
           </Link>
           <Link
-            href="/blogs"
-            className="hover:text-[#16A34A] transition-colors"
-          >
-            Blogs
-          </Link>
-          <Link
             href="/downloads"
             className="hover:text-[#16A34A] transition-colors"
           >
@@ -153,13 +147,6 @@ export function Navbar() {
               className="py-1.5 hover:text-[#16A34A]"
             >
               About us
-            </Link>
-            <Link
-              href="/blogs"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 hover:text-[#16A34A]"
-            >
-              Blogs
             </Link>
             <Link
               href="/downloads"

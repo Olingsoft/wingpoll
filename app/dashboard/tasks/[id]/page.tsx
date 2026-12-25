@@ -11,10 +11,6 @@ export const metadata: Metadata = buildPageMetadata({
   noIndex: true,
 });
 
-export function generateStaticParams() {
-  return [{ id: "preview" }];
-}
-
 async function DynamicPageMarker() {
   await connection();
   return null;

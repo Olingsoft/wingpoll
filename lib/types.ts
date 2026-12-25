@@ -256,26 +256,6 @@ export interface SoftwareDownload {
   uploadedBy?: string;
 }
 
-export interface BlogPost {
-  id: string;
-  slug: string;
-  title: string;
-  seoTitle?: string;
-  metaDescription?: string;
-  excerpt: string;
-  featuredImage: string;
-  featuredImageAlt: string;
-  category: string;
-  tags: string[];
-  author: string;
-  date: string;
-  publishedAt: string;
-  updatedAt: string;
-  readTime: string;
-  published: boolean;
-  content: string[];
-}
-
 export interface SiteAnnouncement {
   message: string;
   active: boolean;
