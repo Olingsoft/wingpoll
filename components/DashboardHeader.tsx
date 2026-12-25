@@ -46,14 +46,21 @@ export function DashboardHeader({ onOpenMobileSidebar }: DashboardHeaderProps) {
       </div>
 
       <div className="flex items-center gap-3">
-        {/* Quick Wallet Pill */}
-        <Link
-          href="/dashboard/withdrawals"
-          className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#F0FDF4] border border-emerald-200 text-xs font-semibold text-[#14532D] hover:bg-emerald-100 transition-colors"
-        >
-          <Wallet className="w-3.5 h-3.5 text-[#16A34A]" />
-          <span>Balance: KSh {user.availableBalance.toLocaleString()}</span>
-        </Link>
+        {/* Quick Wallet Pill — shows Suspended state instead of balance */}
+        {user.status === "Suspended" ? (
+          <span className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-red-50 border border-red-200 text-xs font-semibold text-red-700">
+            <Wallet className="w-3.5 h-3.5 text-red-500" />
+            <span>Suspended</span>
+          </span>
+        ) : (
+          <Link
+            href="/dashboard/withdrawals"
+            className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#F0FDF4] border border-emerald-200 text-xs font-semibold text-[#14532D] hover:bg-emerald-100 transition-colors"
+          >
+            <Wallet className="w-3.5 h-3.5 text-[#16A34A]" />
+            <span>Balance: KSh {user.availableBalance.toLocaleString()}</span>
+          </Link>
+        )}
 
         {/* Direct Messages */}
         <Link

@@ -22,6 +22,7 @@ import { StatusBadge } from "@/components/StatusBadge";
 
 export default function DashboardOverviewPage() {
   const { user, tasks, transactions, submissions, referrals } = useApp();
+  const isSuspended = user.status === "Suspended";
 
   const submittedTaskIds = new Set(
     submissions.filter((s) => s.userId === user.id).map((s) => s.taskId)
@@ -75,27 +76,32 @@ export default function DashboardOverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard
           title="Available Balance"
-          value={`KSh ${user.availableBalance.toLocaleString()}`}
+          value={isSuspended ? "Suspended" : `KSh ${user.availableBalance.toLocaleString()}`}
           subtitle="Min. withdrawal: KSh 550"
           trend={
-            user.availableBalance >= 550
+            isSuspended
+              ? "Account suspended"
+              : user.availableBalance >= 550
               ? "Eligible for M-Pesa"
               : "Below threshold"
           }
           icon={<Wallet className="w-5 h-5" />}
-          highlighted
+          highlighted={!isSuspended}
+          danger={isSuspended}
         />
         <StatsCard
           title="Total Earnings"
           value={`KSh ${user.totalEarnings.toLocaleString()}`}
           subtitle={`Tasks: KSh ${user.taskEarnings.toLocaleString()} • Referrals: KSh ${user.referralEarnings}`}
           icon={<TrendingUp className="w-5 h-5" />}
+          danger={isSuspended}
         />
         <StatsCard
           title="Pending Earnings"
           value={`KSh ${user.pendingEarnings.toLocaleString()}`}
           subtitle="Tasks under quality review"
           icon={<Clock className="w-5 h-5" />}
+          danger={isSuspended}
         />
         <StatsCard
           title="Completed Tasks"
@@ -103,6 +109,7 @@ export default function DashboardOverviewPage() {
           subtitle="94% approval accuracy"
           trend="+3 this week"
           icon={<CheckCircle2 className="w-5 h-5" />}
+          danger={isSuspended}
         />
       </div>
 

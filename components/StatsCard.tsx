@@ -7,6 +7,7 @@ interface StatsCardProps {
   icon: React.ReactNode;
   highlighted?: boolean;
   trend?: string;
+  danger?: boolean;
 }
 
 export function StatsCard({
@@ -16,11 +17,14 @@ export function StatsCard({
   icon,
   highlighted = false,
   trend,
+  danger = false,
 }: StatsCardProps) {
   return (
     <div
       className={`rounded-lg border p-5 transition-all ${
-        highlighted
+        danger
+          ? "bg-red-50 border-red-200"
+          : highlighted
           ? "bg-[#F0FDF4] border-emerald-200"
           : "bg-white border-slate-200"
       } shadow-[0_1px_2px_rgba(0,0,0,0.03)]`}
@@ -29,14 +33,18 @@ export function StatsCard({
         <div>
           <p
             className={`text-xs font-medium ${
-              highlighted ? "text-[#14532D]" : "text-slate-500"
+              danger
+                ? "text-red-700"
+                : highlighted
+                ? "text-[#14532D]"
+                : "text-slate-500"
             }`}
           >
             {title}
           </p>
           <p
             className={`text-2xl font-bold tracking-tight mt-1.5 ${
-              highlighted ? "text-[#14532D]" : "text-slate-900"
+              danger ? "text-red-700" : highlighted ? "text-[#14532D]" : "text-slate-900"
             }`}
           >
             {value}
@@ -44,7 +52,9 @@ export function StatsCard({
         </div>
         <div
           className={`w-10 h-10 rounded-md flex items-center justify-center shrink-0 ${
-            highlighted
+            danger
+              ? "bg-red-100 text-red-600 border border-red-200"
+              : highlighted
               ? "bg-[#16A34A] text-white"
               : "bg-[#F0FDF4] text-[#16A34A] border border-emerald-100"
           }`}

@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
 import { MaintenanceGate } from "@/components/MaintenanceGate";
+import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { PopunderManager } from "@/components/PopunderManager";
 import {
@@ -128,7 +129,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#F8FAFC] text-slate-900">
         <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <AppProvider>
-          <MaintenanceGate>{children}</MaintenanceGate>
+          <MaintenanceGate>
+            <AnnouncementBanner />
+            {children}
+          </MaintenanceGate>
         </AppProvider>
         <PopunderManager />
         <Script

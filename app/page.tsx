@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { HOME_FAQS } from "@/lib/home-data";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -63,7 +62,6 @@ export default function HomePage() {
   return   (
     <>
       <JsonLd data={[webPageSchema, faqSchema]} />
-      <AnnouncementBanner />
       <HomeClient />
     </>
   );

@@ -14,7 +14,6 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { Sidebar } from "@/components/Sidebar";
-import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { OnlinePresenceTracker } from "@/components/OnlinePresenceTracker";
 import { DashboardHeader } from "@/components/DashboardHeader";
 import { WingPollLoader } from "@/components/WingPollLoader";
@@ -135,9 +134,6 @@ export default function DashboardLayout({
         <DashboardHeader
           onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
         />
-
-        {/* Admin announcement — visible on every dashboard page */}
-        <AnnouncementBanner />
 
         {/* Top Approval Banner when email is verified but account is still waiting for Admin approval */}
         {isPendingApproval && !accountBlocked && (
