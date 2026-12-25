@@ -27,6 +27,7 @@ import {
   fetchAllNotificationsFromFirestore,
   fetchAllReferralsFromFirestore,
   fetchAllSubmissionsFromFirestore,
+  fetchSubmissionPauseSettings,
   fetchAllTasksFromFirestore,
   fetchAllTransactionsFromFirestore,
   fetchAllUsersFromFirestore,
@@ -68,10 +69,12 @@ interface AppContextType {
   referrals: ReferralRecord[];
   ads: Advertisement[];
   notifications: NotificationItem[];
+  submissionsPaused: boolean;
+  submissionPauseMessage: string;
   submitTask: (
     taskId: string,
     submittedData: Submission["submittedData"]
-  ) => Submission;
+  ) => Submission | null;
   updateSubmission: (
     submissionId: string,
     submittedData: Submission["submittedData"]
@@ -150,6 +153,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [referrals, setReferrals] = useState<ReferralRecord[]>([]);
   const [ads, setAds] = useState<Advertisement[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [submissionsPaused, setSubmissionsPaused] = useState(false);
+  const [submissionPauseMessage, setSubmissionPauseMessage] = useState("");
 
   // Load all collections from Firestore on startup
   useEffect(() => {
@@ -161,6 +166,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     fetchAllReferralsFromFirestore().then(setReferrals);
     fetchAllAdsFromFirestore().then(setAds);
     fetchAllNotificationsFromFirestore().then(setNotifications);
+  }, []);
+
+  // Poll the admin submission-pause switch so pausing takes effect
+  // within ~60s without requiring a reload.
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      const data = await fetchSubmissionPauseSettings();
+      if (cancelled) return;
+      setSubmissionsPaused(data.paused);
+      setSubmissionPauseMessage(data.message);
+    };
+    void load();
+    const timer = setInterval(load, 60_000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
   }, []);
 
   // Listen to Firebase Auth state changes (Email/Password & Google Sign-In)
@@ -257,7 +280,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const submitTask = (
     taskId: string,
     submittedData: Submission["submittedData"]
-  ): Submission => {
+  ): Submission | null => {
+    if (submissionsPaused) return null;
+
     // One submission per user per task — return the existing record
     // instead of creating a duplicate (also prevents double slot/balance
     // deductions if the UI guard is bypassed).
@@ -324,6 +349,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     submissionId: string,
     submittedData: Submission["submittedData"]
   ) => {
+    if (submissionsPaused) return;
     const target = submissions.find((s) => s.id === submissionId);
     if (!target) return;
 
@@ -1198,6 +1224,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         referrals,
         ads,
         notifications,
+        submissionsPaused,
+        submissionPauseMessage,
         submitTask,
         updateSubmission,
         cancelSubmission,

@@ -32,6 +32,7 @@ import {
   Advertisement,
   ChatMessage,
   MaintenanceSettings,
+  SubmissionPauseSettings,
   NotificationItem,
   OnlinePresenceSettings,
   SiteAnnouncement,
@@ -1226,6 +1227,26 @@ export async function fetchMaintenanceSettings(): Promise<MaintenanceSettings> {
     // Ignore
   }
   return { enabled: false, message: "" };
+}
+
+/**
+ * Task submission pause switch — `settings/submissionPause`, publicly readable.
+ */
+export async function fetchSubmissionPauseSettings(): Promise<SubmissionPauseSettings> {
+  try {
+    const snap = await getDoc(doc(db, "settings", "submissionPause"));
+    if (snap.exists()) {
+      const data = snap.data();
+      return {
+        paused: Boolean(data.paused),
+        message: String(data.message ?? ""),
+        updatedAt: data.updatedAt,
+      };
+    }
+  } catch {
+    // Ignore
+  }
+  return { paused: false, message: "" };
 }
 
 /**

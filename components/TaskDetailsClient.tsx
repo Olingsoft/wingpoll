@@ -59,6 +59,8 @@ export default function TaskDetailsPage() {
     submitTask,
     updateSubmission,
     cancelSubmission,
+    submissionsPaused,
+    submissionPauseMessage,
   } = useApp();
 
   const task = tasks.find((t) => t.id === taskId) || tasks[0];
@@ -311,6 +313,18 @@ export default function TaskDetailsPage() {
       notes: optionalNotes,
     };
 
+    if (submissionsPaused) {
+      setConfirmModalOpen(false);
+      setActionBannerMessage({
+        type: "aborted",
+        title: "Submissions Temporarily Paused",
+        message:
+          submissionPauseMessage ||
+          "Task submissions are temporarily paused by the administrator. Please check back later.",
+      });
+      return;
+    }
+
     if (existingSubmission) {
       updateSubmission(existingSubmission.id, payload);
       setIsEditingSubmission(false);
@@ -323,6 +337,17 @@ export default function TaskDetailsPage() {
       });
     } else {
       const created = submitTask(task.id, payload);
+      if (!created) {
+        setConfirmModalOpen(false);
+        setActionBannerMessage({
+          type: "aborted",
+          title: "Submissions Temporarily Paused",
+          message:
+            submissionPauseMessage ||
+            "Task submissions are temporarily paused by the administrator. Please check back later.",
+        });
+        return;
+      }
       setConfirmModalOpen(false);
       setJustSubmittedStatus(created.status);
       setActionBannerMessage({
