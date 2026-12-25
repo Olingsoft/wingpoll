@@ -19,6 +19,7 @@ import {
 import { useApp } from "@/context/AppContext";
 import { IframeBannerAd } from "@/components/IframeBannerAd";
 import { NativeAdBanner } from "@/components/NativeAdBanner";
+import { VastPlayer } from "@/components/VastPlayer";
 
 // Daily video-ad rewards are temporarily disabled — set to true to relaunch.
 const DAILY_REWARDS_LIVE = false;
@@ -32,6 +33,7 @@ interface DailyVideoAdItem {
   reward: number;
   ctaText: string;
   ctaUrl: string;
+  vastUrl?: string;
 }
 
 const DEFAULT_DAILY_VIDEO_ADS: DailyVideoAdItem[] = [
@@ -99,6 +101,7 @@ export default function DailyEasyEarningPage() {
         reward: 12,
         ctaText: a.ctaText || "Learn More",
         ctaUrl: a.ctaUrl || "/dashboard/tasks",
+        vastUrl: a.vastUrl,
       }));
 
     if (customVideoAds.length > 0) {
@@ -116,6 +119,7 @@ export default function DailyEasyEarningPage() {
   const [rewardBanner, setRewardBanner] = useState<string | null>(null);
 
   const activeAd = videoAds.find((a) => a.id === activeAdId) || null;
+  const isVastAd = !!activeAd?.vastUrl;
   const isCompleted = activeAd
     ? watchedSeconds >= activeAd.durationSeconds
     : false;
@@ -139,9 +143,10 @@ export default function DailyEasyEarningPage() {
       document.removeEventListener("visibilitychange", handleVisibility);
   }, [isPlaying]);
 
-  // Advance watch timer 1 second at a time only while playing & visible
+  // Advance watch timer 1 second at a time only while playing & visible.
+  // VAST ads report real playback progress via VastPlayer instead.
   useEffect(() => {
-    if (!activeAd || !isPlaying) return;
+    if (!activeAd || !isPlaying || isVastAd) return;
     if (watchedSeconds >= activeAd.durationSeconds) {
       setIsPlaying(false);
       return;
@@ -160,7 +165,7 @@ export default function DailyEasyEarningPage() {
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [activeAd, isPlaying, watchedSeconds]);
+  }, [activeAd, isPlaying, watchedSeconds, isVastAd]);
 
   const handleStartWatching = (ad: DailyVideoAdItem) => {
     setRewardBanner(null);
@@ -314,7 +319,17 @@ export default function DailyEasyEarningPage() {
             </span>
           </div>
 
-          {/* Simulated / Sponsored Video Stage */}
+          {/* Video Stage — real VAST playback when a tag is configured,
+              otherwise the simulated sponsored placeholder */}
+          {isVastAd ? (
+            <div className="bg-slate-950">
+              <VastPlayer
+                vastUrl={activeAd.vastUrl!}
+                onProgress={(sec) => setWatchedSeconds(sec)}
+                onEnded={() => setIsPlaying(false)}
+              />
+            </div>
+          ) : (
           <div className="relative bg-slate-950 text-white p-6 sm:p-10 min-h-[240px] flex flex-col items-center justify-center text-center space-y-4">
             <div className="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
               {isCompleted ? (
@@ -393,6 +408,7 @@ export default function DailyEasyEarningPage() {
               )}
             </div>
           </div>
+          )}
 
           {/* Progress Bar & Claim Footer */}
           <div className="p-4 sm:p-5 bg-white border-t border-slate-200 space-y-3">
