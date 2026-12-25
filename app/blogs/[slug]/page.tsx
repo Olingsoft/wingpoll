@@ -27,9 +27,8 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Cached data access — keeps generateMetadata legal during prerender.
-// The underlying Firestore fetch fails fast (5s) and falls back to the
-// built-in posts, so this resolves quickly at build time too.
+// Cached data access — the underlying Firestore fetch fails fast (5s)
+// and falls back to the built-in posts.
 async function getCachedBlogPost(slug: string) {
   "use cache";
   return getBlogBySlug(slug);
@@ -40,17 +39,19 @@ async function getCachedPublishedBlogs() {
   return getPublishedBlogs();
 }
 
-// Marks this route as dynamic at request time so the page content can
-// resolve Firestore-backed data (Cache Components blocks it during
-// prerender otherwise).
-async function DynamicMarker() {
-  await connection();
-  return null;
-}
+// This route's shell is intentionally dynamic (Firestore-backed posts
+// resolved at request time via the connection() call in the page below),
+// so opt out of instant/static-shell validation.
+export const instant = false;
+export const dynamic = "force-dynamic";
 
-// Static metadata: Cache Components can't resolve per-post metadata at
-// build time (params + Firestore are runtime data). Individual posts
-// still render fully — only the <head> title/description is generic.
+// This route opts out of prerendering entirely (see `instant = false` and
+// the `connection()` call in the page below), so no generateStaticParams —
+// posts are resolved from Firestore on demand.
+
+// Static metadata: this route renders dynamically at request time, so
+// per-post generateMetadata would be runtime data. Posts still render
+// fully — only the <head> title/description is generic.
 export const metadata: Metadata = buildPageMetadata({
   title: "WingPoll Blog & Guides",
   description:
@@ -59,6 +60,20 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  // This route is intentionally dynamic: blog posts are resolved from
+  // Firestore at request time. `instant = false` above opts the segment out
+  // of static-shell validation so this blocking `connection()` is allowed —
+  // it also prevents the fallback-params prerender that breaks metadata
+  // resolution (the metadata `pathname` is a hanging promise there).
+  await connection();
+  return (
+    <Suspense fallback={null}>
+      <BlogPostContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BlogPostContent({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = await getCachedBlogPost(slug);
 
@@ -86,9 +101,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
-      <Suspense fallback={null}>
-        <DynamicMarker />
-      </Suspense>
       <JsonLd data={[breadcrumbSchema, blogPostingSchema]} />
       <Navbar />
 
