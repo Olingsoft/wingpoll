@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   Calendar,
@@ -50,7 +50,8 @@ const FORMAT_LABELS: { id: SubmissionFormat; label: string }[] = [
 ];
 
 export default function TaskDetailsPage() {
-  const params = useParams<{ id: string }>();
+  const searchParams = useSearchParams();
+  const taskId = searchParams.get("id");
   const {
     tasks,
     submissions,
@@ -60,7 +61,7 @@ export default function TaskDetailsPage() {
     cancelSubmission,
   } = useApp();
 
-  const task = tasks.find((t) => t.id === params.id) || tasks[0];
+  const task = tasks.find((t) => t.id === taskId) || tasks[0];
 
   const existingSubmission = submissions.find(
     (s) => task && s.taskId === task.id && s.userId === user.id

@@ -1,8 +1,9 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import TaskDetailsClient from "@/components/TaskDetailsClient";
 import { buildPageMetadata } from "@/lib/seo";
+
+export const instant = false;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Task Workspace",
@@ -11,12 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   noIndex: true,
 });
 
-async function DynamicPageMarker() {
-  await connection();
-  return null;
-}
-
-export default function TaskDetailsPage() {
+export default function TaskWorkspacePage() {
   return (
     <Suspense
       fallback={
@@ -25,7 +21,6 @@ export default function TaskDetailsPage() {
         </div>
       }
     >
-      <DynamicPageMarker />
       <TaskDetailsClient />
     </Suspense>
   );

@@ -3,6 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   basePath: "/en-ke",
   trailingSlash: false,
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/dashboard/tasks/:id",
+          destination: "/dashboard/task?id=:id",
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
       {
