@@ -37,6 +37,8 @@ export default function DashboardLayout({
     resendEmailVerification,
     refreshEmailVerification,
     refreshUserProfile,
+    submissionsPaused,
+    submissionPauseMessage,
   } = useApp();
   const [bannerNotice, setBannerNotice] = useState<string | null>(null);
   const [isCheckingApproval, setIsCheckingApproval] = useState(false);
@@ -134,6 +136,18 @@ export default function DashboardLayout({
         <DashboardHeader
           onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
         />
+
+        {/* Task submissions paused banner */}
+        {submissionsPaused && !isPrivilegedRole && (
+          <div className="bg-orange-50 border-b border-orange-200 px-4 sm:px-6 py-2.5 flex items-center gap-2 text-xs text-orange-900">
+            <Clock className="w-4 h-4 text-orange-600 shrink-0" />
+            <span>
+              <strong>Task submissions are paused.</strong>{" "}
+              {submissionPauseMessage ||
+                "New task submissions are temporarily disabled. Please check back later."}
+            </span>
+          </div>
+        )}
 
         {/* Top Approval Banner when email is verified but account is still waiting for Admin approval */}
         {isPendingApproval && !accountBlocked && (

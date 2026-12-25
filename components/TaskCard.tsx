@@ -12,7 +12,7 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ task }: TaskCardProps) {
-  const { user, submissions } = useApp();
+  const { user, submissions, submissionsPaused } = useApp();
   const userSubmission = submissions.find(
     (s) => s.taskId === task.id && s.userId === user.id
   );
@@ -94,7 +94,13 @@ export function TaskCard({ task }: TaskCardProps) {
           />
         </div>
 
-        {/* View Task Button */}
+        {/* View Task Button — disabled while admin has paused submissions */}
+        {submissionsPaused && !isDone ? (
+          <span className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed">
+            <Clock className="w-3.5 h-3.5" />
+            <span>Submissions Paused</span>
+          </span>
+        ) : (
         <Link
           href={`/dashboard/tasks/${task.id}`}
           className={`w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
@@ -119,6 +125,7 @@ export function TaskCard({ task }: TaskCardProps) {
             </>
           )}
         </Link>
+        )}
       </div>
     </div>
   );
