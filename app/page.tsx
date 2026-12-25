@@ -13,6 +13,8 @@ const HOME_TITLE =
 const HOME_DESCRIPTION =
   "Earn money online in Kenya with WingPoll — complete digital microtasks or record your screen with WingPoll Desktop to train AI models and earn per hour in the Recording Program. Withdraw KSh via M-Pesa.";
 
+export const instant = false;
+
 export const metadata: Metadata = buildPageMetadata({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,

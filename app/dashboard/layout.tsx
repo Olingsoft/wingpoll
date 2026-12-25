@@ -4,6 +4,8 @@ import { connection } from "next/server";
 import DashboardLayoutClient from "@/components/DashboardLayoutClient";
 import { buildPageMetadata } from "@/lib/seo";
 
+export const instant = false;
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Earner Dashboard",
   description: "Manage your WingPoll microtasks, submissions, and M-Pesa withdrawals.",
