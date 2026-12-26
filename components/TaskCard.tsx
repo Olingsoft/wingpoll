@@ -17,6 +17,7 @@ export function TaskCard({ task }: TaskCardProps) {
     (s) => s.taskId === task.id && s.userId === user.id
   );
   const isDone = Boolean(userSubmission);
+  const isFull = !isDone && task.availableSlots <= 0;
 
   const slotPercent = Math.min(
     100,
@@ -94,11 +95,16 @@ export function TaskCard({ task }: TaskCardProps) {
           />
         </div>
 
-        {/* View Task Button — disabled while admin has paused submissions */}
+        {/* View Task Button — disabled while admin has paused submissions or slots are full */}
         {submissionsPaused && !isDone ? (
           <span className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed">
             <Clock className="w-3.5 h-3.5" />
             <span>Submissions Paused</span>
+          </span>
+        ) : isFull ? (
+          <span className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed">
+            <Clock className="w-3.5 h-3.5" />
+            <span>Slots Full</span>
           </span>
         ) : (
         <Link

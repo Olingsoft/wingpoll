@@ -28,7 +28,9 @@ export default function DashboardOverviewPage() {
     submissions.filter((s) => s.userId === user.id).map((s) => s.taskId)
   );
   const previewTasks = tasks
-    .filter((t) => t.active && !submittedTaskIds.has(t.id))
+    .filter(
+      (t) => t.active && t.availableSlots > 0 && !submittedTaskIds.has(t.id)
+    )
     .slice(0, 3);
   const userSubmissions = submissions
     .filter((s) => s.userId === user.id)

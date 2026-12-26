@@ -292,7 +292,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (existingSubmission) return existingSubmission;
 
     const task = tasks.find((t) => t.id === taskId);
-    const reward = task ? task.reward : 0;
+    // Task must exist, be active, and have an open slot — otherwise the
+    // submission would credit pending earnings without consuming capacity.
+    if (!task || !task.active || task.availableSlots <= 0) return null;
+    const reward = task.reward;
     const newSub: Submission = {
       id: `sub-${Date.now().toString().slice(-5)}`,
       taskId,

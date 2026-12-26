@@ -226,6 +226,13 @@ export default function TaskDetailsPage() {
     e.preventDefault();
     setValidationError(null);
 
+    if (isTaskUnavailable) {
+      setValidationError(
+        "This task is no longer available — it may be inactive or all slots have been filled. Please browse other available tasks."
+      );
+      return;
+    }
+
     if (activeFormat === "text_input" && singleText.trim().length < 3) {
       setValidationError(
         "Please enter your extracted answer in the text field before submitting."
@@ -358,10 +365,13 @@ export default function TaskDetailsPage() {
         setConfirmModalOpen(false);
         setActionBannerMessage({
           type: "aborted",
-          title: "Submissions Temporarily Paused",
-          message:
-            submissionPauseMessage ||
-            "Task submissions are temporarily paused by the administrator. Please check back later.",
+          title: submissionsPaused
+            ? "Submissions Temporarily Paused"
+            : "Task No Longer Available",
+          message: submissionsPaused
+            ? submissionPauseMessage ||
+              "Task submissions are temporarily paused by the administrator. Please check back later."
+            : "This task is no longer available — it may be inactive or all slots have been filled. Please browse other available tasks.",
         });
         return;
       }
@@ -377,6 +387,8 @@ export default function TaskDetailsPage() {
 
   const currentTaskStatus = existingSubmission?.status || justSubmittedStatus;
   const isTaskDone = Boolean(existingSubmission);
+  const isTaskUnavailable =
+    !isTaskDone && (!task.active || task.availableSlots <= 0);
 
   if (!task) {
     return (
@@ -1381,7 +1393,8 @@ export default function TaskDetailsPage() {
 
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-md transition-colors cursor-pointer"
+                    disabled={isTaskUnavailable && !isEditingSubmission}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-md transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Send className="w-4 h-4" />
                     <span>
