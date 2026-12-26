@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowRight,
   Calendar,
   CheckCircle2,
   Clock,
@@ -51,6 +52,7 @@ const FORMAT_LABELS: { id: SubmissionFormat; label: string }[] = [
 
 export default function TaskDetailsPage() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const taskId = searchParams.get("id");
   const {
     tasks,
@@ -64,6 +66,21 @@ export default function TaskDetailsPage() {
   } = useApp();
 
   const task = tasks.find((t) => t.id === taskId) || tasks[0];
+
+  // Next available task the user hasn't submitted yet — used to keep the
+  // submission flow moving without returning to the task list.
+  const nextTask =
+    task &&
+    tasks.find(
+      (t) =>
+        t.id !== task.id &&
+        t.active !== false &&
+        (t.availableSlots ?? 0) > 0 &&
+        !submissions.some((s) => s.taskId === t.id && s.userId === user.id)
+    );
+  const goToNextTask = () => {
+    if (nextTask) router.push(`/dashboard/tasks/${nextTask.id}`);
+  };
 
   const existingSubmission = submissions.find(
     (s) => task && s.taskId === task.id && s.userId === user.id
@@ -398,9 +415,23 @@ export default function TaskDetailsPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          {nextTask && (
+            <button
+              type="button"
+              onClick={goToNextTask}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#16A34A] hover:bg-[#15803d] text-white rounded-md transition-colors cursor-pointer"
+            >
+              <span>Next Task: {nextTask.title}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
           <Link
             href="/dashboard/tasks"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#16A34A] hover:bg-[#15803d] text-white rounded-md transition-colors"
+            className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
+              nextTask
+                ? "border border-slate-200 text-slate-700 hover:border-[#16A34A]"
+                : "bg-[#16A34A] hover:bg-[#15803d] text-white"
+            }`}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Browse Available Tasks</span>
@@ -560,6 +591,16 @@ export default function TaskDetailsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {nextTask && (
+              <button
+                type="button"
+                onClick={goToNextTask}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[#16A34A] text-white rounded-md hover:bg-[#15803d] cursor-pointer"
+              >
+                <span>Next Task</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
             {existingSubmission.status !== "Approved" && (
               <>
                 <button
