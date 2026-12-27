@@ -415,7 +415,11 @@ export async function fetchAllTasksFromFirestore(): Promise<Task[]> {
           ? data.availableSlots
           : 25;
       list.push({
+        // The Firestore document key is the canonical task id — stored docs
+        // may be missing the id field, which previously collapsed every
+        // task lookup onto tasks[0].
         ...data,
+        id: docSnap.id,
         active: data.active !== false,
         totalSlots,
         availableSlots:

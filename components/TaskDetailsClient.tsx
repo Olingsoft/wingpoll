@@ -65,7 +65,7 @@ export default function TaskDetailsPage() {
     submissionPauseMessage,
   } = useApp();
 
-  const task = tasks.find((t) => t.id === taskId) || tasks[0];
+  const task = tasks.find((t) => t.id === taskId);
 
   // Next available task the user hasn't submitted yet — used to keep the
   // submission flow moving without returning to the task list.
@@ -308,7 +308,7 @@ export default function TaskDetailsPage() {
   };
 
   const handleAbortSubmission = () => {
-    if (!existingSubmission) return;
+    if (!existingSubmission || !task) return;
     cancelSubmission(existingSubmission.id);
     setIsEditingSubmission(false);
     setAbortConfirmOpen(false);
@@ -321,6 +321,7 @@ export default function TaskDetailsPage() {
   };
 
   const handleConfirmSubmission = () => {
+    if (!task) return;
     const payload = {
       format: activeFormat,
       textAnswer:
@@ -389,9 +390,19 @@ export default function TaskDetailsPage() {
   const isTaskDone = Boolean(existingSubmission);
   const isTaskUnavailable =
     !isTaskDone &&
+    !!task &&
     (task.active === false || (task.availableSlots ?? 0) <= 0);
 
   if (!task) {
+    // Tasks are still loading from Firestore on first render.
+    if (tasks.length === 0) {
+      return (
+        <div className="bg-white border border-slate-200 rounded-lg p-8 flex items-center justify-center gap-2 text-sm text-slate-500">
+          <Loader2 className="w-4 h-4 text-[#16A34A] animate-spin" />
+          <span>Loading task...</span>
+        </div>
+      );
+    }
     return (
       <div className="bg-white border border-slate-200 rounded-lg p-8 text-center space-y-3">
         <p className="text-sm font-semibold text-slate-800">
