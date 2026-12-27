@@ -32,7 +32,7 @@ export default function AvailableTasksPage() {
 
   const filteredTasks = useMemo(() => {
     const activeTasks = tasks.filter(
-      (t) => t.active && !submittedTaskIds.has(t.id)
+      (t) => t.active !== false && !submittedTaskIds.has(t.id)
     );
 
     const byCat =

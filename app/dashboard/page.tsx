@@ -29,7 +29,10 @@ export default function DashboardOverviewPage() {
   );
   const previewTasks = tasks
     .filter(
-      (t) => t.active && t.availableSlots > 0 && !submittedTaskIds.has(t.id)
+      (t) =>
+        t.active !== false &&
+        (t.availableSlots ?? 0) > 0 &&
+        !submittedTaskIds.has(t.id)
     )
     .slice(0, 3);
   const userSubmissions = submissions

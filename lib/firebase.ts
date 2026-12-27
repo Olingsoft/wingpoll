@@ -404,7 +404,25 @@ export async function fetchAllTasksFromFirestore(): Promise<Task[]> {
     const snap = await getDocs(collection(db, "tasks"));
     const list: Task[] = [];
     snap.forEach((docSnap) => {
-      list.push(docSnap.data() as Task);
+      const data = docSnap.data() as Task;
+      // Normalize legacy docs that predate the active/slots fields so they
+      // remain visible and submittable instead of being filtered out.
+      const totalSlots =
+        typeof data.totalSlots === "number" && data.totalSlots > 0
+          ? data.totalSlots
+          : typeof data.availableSlots === "number" &&
+              data.availableSlots > 0
+          ? data.availableSlots
+          : 25;
+      list.push({
+        ...data,
+        active: data.active !== false,
+        totalSlots,
+        availableSlots:
+          typeof data.availableSlots === "number"
+            ? Math.min(data.availableSlots, totalSlots)
+            : totalSlots,
+      });
     });
     return list;
   } catch {

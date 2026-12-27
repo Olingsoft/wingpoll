@@ -388,7 +388,8 @@ export default function TaskDetailsPage() {
   const currentTaskStatus = existingSubmission?.status || justSubmittedStatus;
   const isTaskDone = Boolean(existingSubmission);
   const isTaskUnavailable =
-    !isTaskDone && (!task.active || task.availableSlots <= 0);
+    !isTaskDone &&
+    (task.active === false || (task.availableSlots ?? 0) <= 0);
 
   if (!task) {
     return (
