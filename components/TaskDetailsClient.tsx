@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -52,8 +52,16 @@ const FORMAT_LABELS: { id: SubmissionFormat; label: string }[] = [
 
 export default function TaskDetailsPage() {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const router = useRouter();
-  const taskId = searchParams.get("id");
+  // ID comes from ?id= on /dashboard/task, or the last path segment on
+  // legacy /dashboard/tasks/:id URLs (handled by the next.config rewrite).
+  const pathSegment = pathname?.split("/").filter(Boolean).pop();
+  const taskId =
+    searchParams.get("id") ||
+    (pathSegment && pathSegment !== "task" && pathSegment !== "tasks"
+      ? pathSegment
+      : null);
   const {
     tasks,
     submissions,
@@ -79,7 +87,7 @@ export default function TaskDetailsPage() {
         !submissions.some((s) => s.taskId === t.id && s.userId === user.id)
     );
   const goToNextTask = () => {
-    if (nextTask) router.push(`/dashboard/tasks/${nextTask.id}`);
+    if (nextTask) router.push(`/dashboard/task?id=${nextTask.id}`);
   };
 
   const existingSubmission = submissions.find(

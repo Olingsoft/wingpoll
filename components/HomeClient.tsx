@@ -383,7 +383,7 @@ export function HomeClient() {
                         {task.estimatedTime}
                       </span>
                       <Link
-                        href={`/dashboard/tasks/${task.id}`}
+                        href={`/dashboard/task?id=${task.id}`}
                         className="font-semibold text-[#16A34A] hover:text-[#14532D]"
                       >
                         Start Task →

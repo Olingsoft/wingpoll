@@ -108,7 +108,7 @@ export function TaskCard({ task }: TaskCardProps) {
           </span>
         ) : (
         <Link
-          href={`/dashboard/tasks/${task.id}`}
+          href={`/dashboard/task?id=${task.id}`}
           className={`w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
             isDone
               ? "text-[#14532D] bg-[#F0FDF4] border border-emerald-300 hover:bg-emerald-100"

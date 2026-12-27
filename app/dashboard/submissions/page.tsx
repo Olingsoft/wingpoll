@@ -146,7 +146,7 @@ export default function MySubmissionsPage() {
                         {sub.status !== "Approved" && (
                           <>
                             <Link
-                              href={`/dashboard/tasks/${sub.taskId}`}
+                              href={`/dashboard/task?id=${sub.taskId}`}
                               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#14532D] bg-[#F0FDF4] border border-emerald-200 hover:bg-emerald-100 rounded-md"
                             >
                               <Edit3 className="w-3 h-3 text-[#16A34A]" />
@@ -314,7 +314,7 @@ export default function MySubmissionsPage() {
             <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Link
-                  href={`/dashboard/tasks/${activeSubmission.taskId}`}
+                  href={`/dashboard/task?id=${activeSubmission.taskId}`}
                   className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#14532D] bg-[#F0FDF4] border border-emerald-200 hover:bg-emerald-100 rounded-md"
                 >
                   <Edit3 className="w-3.5 h-3.5 text-[#16A34A]" />
