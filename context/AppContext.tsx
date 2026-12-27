@@ -128,6 +128,68 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+// localStorage cache so returning visits render instantly while Firestore
+// refreshes in the background (stale-while-revalidate).
+const DATA_CACHE_KEY = "wingpoll_public_data_v1";
+
+type CachedCollections = {
+  allUsers?: UserProfile[];
+  tasks?: Task[];
+  submissions?: Submission[];
+  withdrawals?: Withdrawal[];
+  transactions?: Transaction[];
+  referrals?: ReferralRecord[];
+  ads?: Advertisement[];
+  notifications?: NotificationItem[];
+};
+
+function readDataCache(): CachedCollections | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(DATA_CACHE_KEY);
+    return raw ? (JSON.parse(raw) as CachedCollections) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Cache the signed-in user's profile so the dashboard can render their
+// name/balance/status instantly while Firestore refreshes in the background.
+const PROFILE_CACHE_KEY = "wingpoll_user_profile_v1";
+
+function readProfileCache(uid: string): UserProfile | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(PROFILE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { uid?: string; profile?: UserProfile };
+    return parsed.uid === uid && parsed.profile ? parsed.profile : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeProfileCache(uid: string, profile: UserProfile) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      PROFILE_CACHE_KEY,
+      JSON.stringify({ uid, profile })
+    );
+  } catch {
+    // Ignore
+  }
+}
+
+function clearProfileCache() {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(PROFILE_CACHE_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
 function formatNowTimestamp(): string {
   const now = new Date();
   return now.toLocaleString("en-KE", {
@@ -156,8 +218,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [submissionsPaused, setSubmissionsPaused] = useState(false);
   const [submissionPauseMessage, setSubmissionPauseMessage] = useState("");
 
-  // Load all collections from Firestore on startup
+  // Load all collections from Firestore on startup — hydrate from the
+  // localStorage cache first so the UI paints instantly, then refresh.
   useEffect(() => {
+    const cached = readDataCache();
+    if (cached) {
+      if (cached.allUsers) setAllUsers(cached.allUsers);
+      if (cached.tasks) setTasks(cached.tasks);
+      if (cached.submissions) setSubmissions(cached.submissions);
+      if (cached.withdrawals) setWithdrawals(cached.withdrawals);
+      if (cached.transactions) setTransactions(cached.transactions);
+      if (cached.referrals) setReferrals(cached.referrals);
+      if (cached.ads) setAds(cached.ads);
+      if (cached.notifications) setNotifications(cached.notifications);
+    }
+
     fetchAllUsersFromFirestore().then(setAllUsers);
     fetchAllTasksFromFirestore().then(setTasks);
     fetchAllSubmissionsFromFirestore().then(setSubmissions);
@@ -167,6 +242,38 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     fetchAllAdsFromFirestore().then(setAds);
     fetchAllNotificationsFromFirestore().then(setNotifications);
   }, []);
+
+  // Persist collections to localStorage whenever they change so the next
+  // visit can render from cache immediately.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(
+        DATA_CACHE_KEY,
+        JSON.stringify({
+          allUsers,
+          tasks,
+          submissions,
+          withdrawals,
+          transactions,
+          referrals,
+          ads,
+          notifications,
+        })
+      );
+    } catch {
+      // Storage full or unavailable — caching is best-effort.
+    }
+  }, [
+    allUsers,
+    tasks,
+    submissions,
+    withdrawals,
+    transactions,
+    referrals,
+    ads,
+    notifications,
+  ]);
 
   // Poll the admin submission-pause switch so pausing takes effect
   // within ~60s without requiring a reload.
@@ -193,7 +300,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setEmailVerified(fbUser ? fbUser.emailVerified : false);
 
       if (fbUser) {
+        // Show the cached profile instantly, then refresh from Firestore.
+        const cachedProfile = readProfileCache(fbUser.uid);
+        if (cachedProfile) setUser(cachedProfile);
         const savedProfile = await saveUserToFirestore(fbUser);
+        writeProfileCache(fbUser.uid, savedProfile);
         setUser(savedProfile);
         setEmailVerified(Boolean(fbUser.emailVerified));
 
@@ -233,6 +344,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore if already signed out
     }
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.removeItem(DATA_CACHE_KEY);
+        clearProfileCache();
+      } catch {
+        // Ignore
+      }
+    }
     setFirebaseUser(null);
     setEmailVerified(false);
     setUser(INITIAL_USER);
@@ -267,6 +386,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const refreshUserProfile = async (): Promise<UserProfile | null> => {
     if (!auth.currentUser) return null;
     const savedProfile = await saveUserToFirestore(auth.currentUser);
+    writeProfileCache(auth.currentUser.uid, savedProfile);
     setUser(savedProfile);
     const [latestUsers, latestReferrals] = await Promise.all([
       fetchAllUsersFromFirestore(),
